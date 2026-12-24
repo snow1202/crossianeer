@@ -1,0 +1,1486 @@
+{
+ "capsuleName": "Text All-In-One v7",
+ "clientControls": [
+  {
+   "canAnimate": true,
+   "id": "afd132cc-204d-4a40-b5b8-85459fb9dd6d",
+   "max": 60,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Max Chars Per Line"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 24
+  },
+  {
+   "alternateRectInfo": {
+    "compId": -1,
+    "isEnabled": false,
+    "layerId": -1
+   },
+   "canAnimate": true,
+   "fonteditinfo": {
+    "capPropFontEdit": true,
+    "capPropFontFauxStyleEdit": false,
+    "capPropFontSizeEdit": false,
+    "fontEditValue": "Montserrat-Black",
+    "fontFSAllCapsValue": false,
+    "fontFSBoldValue": false,
+    "fontFSItalicValue": false,
+    "fontFSSmallCapsValue": false,
+    "fontSizeEditValue": 50
+   },
+   "id": "8703982d-4d9f-44da-b7e7-7ac0c903a91b",
+   "type": 6,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base Text"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Text Animation by Tung"
+     }
+    ]
+   }
+  },
+  {
+   "canAnimate": true,
+   "id": "684bb30b-2922-4c1d-b603-4535185d4d0a",
+   "max": 20,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Selection Start"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 0
+  },
+  {
+   "canAnimate": true,
+   "id": "860de963-e53a-4e1a-b1bb-b94ffcb518b5",
+   "max": 20,
+   "min": 1,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Selection Range"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 1
+  },
+  {
+   "canAnimate": true,
+   "groupexpanded": true,
+   "id": "17850f8a-bcea-42d8-85d6-870c6c42ced7",
+   "type": 10,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Main Text"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    "02b16fb7-adc8-4315-b8c3-5baf08097b17",
+    "5c4786fb-ac6b-4f36-82c1-c84a88d38b10",
+    "e3f6905f-9f1e-460c-afcc-c2165c6c7ef0",
+    "ff7a5fcc-bc0a-484a-a493-5c52efd11da8",
+    "0e0d7a2a-a0bc-4bbd-956e-f3c6734a89f1",
+    "55c6e921-6c23-4c7d-9483-43c670a128da",
+    "217392e9-b53f-4543-8929-51802290b255",
+    "a7a85af4-6301-437b-8a55-35ad4b8b0550",
+    "f2d716ee-b73d-4212-b369-1db395d082c0",
+    "4de55410-30c2-4776-8121-6c509eb2b786",
+    "c2847ab1-5930-43d7-be88-da09535d3afb",
+    "9e9bdb92-8015-4a08-bf0e-d0468b4811e9"
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "02b16fb7-adc8-4315-b8c3-5baf08097b17",
+   "type": 4,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base Color"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "5c4786fb-ac6b-4f36-82c1-c84a88d38b10",
+   "max": 500,
+   "min": 1,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base Font Size"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 50
+  },
+  {
+   "canAnimate": true,
+   "id": "e3f6905f-9f1e-460c-afcc-c2165c6c7ef0",
+   "type": 4,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base Stroke Color"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "ff7a5fcc-bc0a-484a-a493-5c52efd11da8",
+   "max": 20,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base Stroke Width"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 5
+  },
+  {
+   "canAnimate": true,
+   "id": "0e0d7a2a-a0bc-4bbd-956e-f3c6734a89f1",
+   "max": 500,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base Tracking"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 0
+  },
+  {
+   "canAnimate": true,
+   "id": "55c6e921-6c23-4c7d-9483-43c670a128da",
+   "max": 500,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Leading"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 0
+  },
+  {
+   "canAnimate": true,
+   "id": "217392e9-b53f-4543-8929-51802290b255",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Auto Leading"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": true
+  },
+  {
+   "canAnimate": true,
+   "id": "a7a85af4-6301-437b-8a55-35ad4b8b0550",
+   "menucontent": [
+    {
+     "strDB": [
+      {
+       "localeString": "en_US",
+       "str": "Left"
+      }
+     ]
+    },
+    {
+     "strDB": [
+      {
+       "localeString": "en_US",
+       "str": "Center"
+      }
+     ]
+    },
+    {
+     "strDB": [
+      {
+       "localeString": "en_US",
+       "str": "Right"
+      }
+     ]
+    }
+   ],
+   "type": 13,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Text Align"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 2
+  },
+  {
+   "canAnimate": true,
+   "id": "f2d716ee-b73d-4212-b369-1db395d082c0",
+   "max": 100,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Safe Margin"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 60
+  },
+  {
+   "canAnimate": true,
+   "id": "4de55410-30c2-4776-8121-6c509eb2b786",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base Bold"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": false
+  },
+  {
+   "canAnimate": true,
+   "id": "c2847ab1-5930-43d7-be88-da09535d3afb",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base Italic"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": false
+  },
+  {
+   "canAnimate": true,
+   "id": "9e9bdb92-8015-4a08-bf0e-d0468b4811e9",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Base All Caps"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": false
+  },
+  {
+   "canAnimate": true,
+   "groupexpanded": true,
+   "id": "e48711ef-6998-4b64-8847-83f75f74c106",
+   "type": 10,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Text"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    "bc9da662-e748-47a2-9b6c-c7fce8c055ad",
+    "a8c65ddf-d20d-4c79-9c1a-15878e1e810b",
+    "de26cd48-a535-49fd-b86c-441827b91c1a",
+    "cde556de-9985-4c4b-b3ef-db45fbaa8341",
+    "4aabba72-abf9-4f34-a666-e5d4d3c4fb81",
+    "bc96d301-add9-4a42-a97e-4cad7bba7c05",
+    "0e5f931a-15c2-4b81-8323-149822472d36",
+    "117fabe9-183f-4883-99d2-92c302e5f098",
+    "8ee790f7-aa85-4be4-9476-099a2104f975",
+    "3b3ee8c0-8d2a-4ba8-b05c-9bca81c499b2",
+    "1b41c6e0-39aa-402d-bdcc-aa1022c8f5c5",
+    "edcd20a1-9342-4b39-8c7f-53b8b0390945",
+    "361d21a4-fd78-4e3a-a7d9-81f861062843",
+    "26d57fab-6a8c-43cf-b339-a79033e8f1af"
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "bc9da662-e748-47a2-9b6c-c7fce8c055ad",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Enable Font Control"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": false
+  },
+  {
+   "alternateRectInfo": {
+    "compId": -1,
+    "isEnabled": false,
+    "layerId": -1
+   },
+   "canAnimate": true,
+   "fonteditinfo": {
+    "capPropFontEdit": true,
+    "capPropFontFauxStyleEdit": false,
+    "capPropFontSizeEdit": false,
+    "fontEditValue": "NVNMotherlandSignature-Reg",
+    "fontFSAllCapsValue": false,
+    "fontFSBoldValue": false,
+    "fontFSItalicValue": false,
+    "fontFSSmallCapsValue": false,
+    "fontSizeEditValue": 50
+   },
+   "id": "a8c65ddf-d20d-4c79-9c1a-15878e1e810b",
+   "type": 6,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Font"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   }
+  },
+  {
+   "canAnimate": true,
+   "id": "de26cd48-a535-49fd-b86c-441827b91c1a",
+   "type": 4,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Color"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    0.9019608497619629,
+    0.125490203499794,
+    0.125490203499794,
+    1
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "cde556de-9985-4c4b-b3ef-db45fbaa8341",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Enable Gradient"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": true
+  },
+  {
+   "canAnimate": true,
+   "id": "4aabba72-abf9-4f34-a666-e5d4d3c4fb81",
+   "type": 4,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Gradient Start"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    0.9921569228172302,
+    0.3294117748737335,
+    0,
+    1
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "bc96d301-add9-4a42-a97e-4cad7bba7c05",
+   "type": 4,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Gradient End"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    0.9647059440612793,
+    0.4901961088180542,
+    0.14901961386203766,
+    1
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "0e5f931a-15c2-4b81-8323-149822472d36",
+   "type": 4,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Stroke Color"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "117fabe9-183f-4883-99d2-92c302e5f098",
+   "max": 20,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Stroke Width"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 6
+  },
+  {
+   "canAnimate": true,
+   "id": "8ee790f7-aa85-4be4-9476-099a2104f975",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Center Highlight"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": false
+  },
+  {
+   "canAnimate": true,
+   "id": "3b3ee8c0-8d2a-4ba8-b05c-9bca81c499b2",
+   "max": 500,
+   "min": 1,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Font Size"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 60
+  },
+  {
+   "canAnimate": true,
+   "id": "1b41c6e0-39aa-402d-bdcc-aa1022c8f5c5",
+   "max": 500,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Tracking"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 0
+  },
+  {
+   "canAnimate": true,
+   "id": "edcd20a1-9342-4b39-8c7f-53b8b0390945",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Bold"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": false
+  },
+  {
+   "canAnimate": true,
+   "id": "361d21a4-fd78-4e3a-a7d9-81f861062843",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight Italic"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": false
+  },
+  {
+   "canAnimate": true,
+   "id": "26d57fab-6a8c-43cf-b339-a79033e8f1af",
+   "type": 1,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Highlight All Caps"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": false
+  },
+  {
+   "canAnimate": true,
+   "groupexpanded": true,
+   "id": "6a54b7fa-1515-48c4-b135-53d7ea74e2e4",
+   "type": 10,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Shadow"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    "28447559-603d-4741-9d90-ce78a84e4b75",
+    "2d9ad5e8-0526-49b7-98c2-30b337dbbfac",
+    "def42a0c-78ea-43b4-bc86-e1ea2953448f",
+    "bf6bd65d-3cee-4e97-81df-c14c48769204"
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "28447559-603d-4741-9d90-ce78a84e4b75",
+   "type": 4,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Drop Shadow Color"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "2d9ad5e8-0526-49b7-98c2-30b337dbbfac",
+   "max": 100,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Drop Shadow Opacity"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 75
+  },
+  {
+   "canAnimate": true,
+   "id": "def42a0c-78ea-43b4-bc86-e1ea2953448f",
+   "max": 100,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Drop Shadow Spread"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 0
+  },
+  {
+   "canAnimate": true,
+   "id": "bf6bd65d-3cee-4e97-81df-c14c48769204",
+   "max": 100,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Drop Shadow Size"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 5
+  },
+  {
+   "canAnimate": true,
+   "groupexpanded": true,
+   "id": "8a723343-eca7-41c5-af43-937e06162899",
+   "type": 10,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Text Box"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    "9d507380-9788-4675-801f-e9c0bd5a25ea",
+    "7cc1e3c5-383b-4d8e-930f-a3cedd5970de",
+    "4081c15c-66b8-431b-b0a9-53876283b89a",
+    "c6ee9a3a-7de7-4293-8395-339718227330",
+    "59281d88-5fdc-4716-8c89-72fd32f2f073"
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "9d507380-9788-4675-801f-e9c0bd5a25ea",
+   "max": 100,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Box Opacity"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 0
+  },
+  {
+   "canAnimate": true,
+   "id": "7cc1e3c5-383b-4d8e-930f-a3cedd5970de",
+   "type": 4,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Box Color"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "canAnimate": true,
+   "id": "4081c15c-66b8-431b-b0a9-53876283b89a",
+   "max": 500,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "X pad"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 30
+  },
+  {
+   "canAnimate": true,
+   "id": "c6ee9a3a-7de7-4293-8395-339718227330",
+   "max": 500,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Y pad"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 30
+  },
+  {
+   "canAnimate": true,
+   "id": "59281d88-5fdc-4716-8c89-72fd32f2f073",
+   "max": 100,
+   "min": 0,
+   "type": 2,
+   "uiName": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": "Roundness"
+     }
+    ]
+   },
+   "uiSuffix": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "uiToolTip": {
+    "strDB": [
+     {
+      "localeString": "en_US",
+      "str": ""
+     }
+    ]
+   },
+   "value": 10
+  }
+ ]
+}

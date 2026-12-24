@@ -1,0 +1,73 @@
+{
+  "01": {
+    "name": "Apple Style Text",
+    "tip": "Chữ trượt lên nhẹ từng ký tự, gọn kiểu Apple."
+  },
+  "27": {
+    "name": "Blur In",
+    "tip": "Chữ từ blur thành nét."
+  },
+  "37": {
+    "name": "Banner Wipe",
+    "tip": "Banner kéo ra theo chiều ngang, chữ lộ dần, sao lấp lánh."
+  },
+  "38": {
+    "name": "Word Pop",
+    "tip": "Từng từ pop lên lần lượt; với highlight Karaoke, đọc tới từ nào thì từ đó pop lên.",
+    "pop": true
+  },
+  "39": {
+    "name": "Flip Down",
+    "tip": "Cả khối chữ lật từ trên xuống, rất nhanh."
+  },
+  "40": {
+    "name": "Line Zoom",
+    "tip": "Từng dòng phóng to kèm motion blur."
+  },
+  "41": {
+    "name": "Echo Slide",
+    "tip": "Từng từ trượt vào từ bên phải, các lớp màu bám theo sau."
+  },
+  "42": {
+    "name": "Box Rise",
+    "tip": "Box từng dòng mở ra, chữ trồi lên trong box."
+  },
+  "43": {
+    "name": "Typewriter Cursor",
+    "tip": "Gõ từng ký tự trong khoảng 1,2 giây, con trỏ nhấp nháy tới khi gõ xong.",
+    "out": false
+  },
+  "44": {
+    "name": "Glitch Slice",
+    "tip": "Chữ hiện ra kiểu glitch, lệch màu rồi khớp lại.",
+    "out": false
+  },
+  "46": {
+    "name": "Soft Fade",
+    "tip": "Chữ và nền hiện dần lên cùng lúc, nhẹ, không nảy."
+  },
+  "47": {
+    "name": "Strip Reveal",
+    "tip": "Từng dải trắng kéo ra kèm chữ, dấu ngoặc hiện lên, gạch màu chạy dưới cùng."
+  },
+  "48": {
+    "name": "Pop In",
+    "tip": "Chữ và nền phóng lên một nhịp rồi đứng yên."
+  },
+  "49": {
+    "name": "Line Draw",
+    "tip": "Thanh màu chạy từ trái sang phải dưới chữ."
+  },
+  "50": {
+    "name": "Circle Draw",
+    "tip": "Nét khoanh tự vẽ quanh chữ, như viết tay."
+  },
+  "51": {
+    "name": "Stamp Down",
+    "tip": "Con dấu từ lớn thu nhỏ rất nhanh, đóng xuống một nhịp."
+  },
+  "52": {
+    "name": "Line by Line",
+    "tip": "Từng dòng hiện lần lượt cùng dấu tích."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "vom-hong",
+  "name": "Pink Arch",
+  "category": [
+    "hook",
+    "sale"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "38",
+      "file": "Pink Arch"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-Black",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 12,
+    "Base Color": "#FF8FB1",
+    "Base Font Size": 104,
+    "Base Stroke Width": 6,
+    "Base Stroke Color": "#2B0A1E",
+    "Base All Caps": true,
+    "Enable Gradient": true,
+    "Highlight Color": "#FF8FB1",
+    "Highlight Font Size": 104,
+    "Highlight Stroke Width": 6,
+    "Highlight Stroke Color": "#2B0A1E",
+    "Highlight All Caps": true,
+    "Drop Shadow Opacity": 0,
+    "Gradient Start": "#FFC2D4",
+    "Gradient End": "#FF4F8B",
+    "Arc Bend": 12,
+    "Extrude Color": "#2B0A1E",
+    "Extrude Depth": 22,
+    "Extrude Angle": 135,
+    "Highlight All": true
+  },
+  "layout": {
+    "maxWords": 4,
+    "maxChars": 12,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-Black"
+  ],
+  "suggest": {
+    "anim": "38"
+  },
+  "thumb": "vom-hong.jpg",
+  "tip": "Chữ uốn cong hình vòm, khối 3D",
+  "extra": {
+    "Word Delay": 2
+  }
+}

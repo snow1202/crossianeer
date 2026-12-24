@@ -1,0 +1,56 @@
+{
+  "id": "gach-mau",
+  "name": "Color Underline",
+  "category": [
+    "hook",
+    "clean"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "49",
+      "file": "Color Underline"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-Black",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 14,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 96,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 96,
+    "Base All Caps": true,
+    "Highlight All Caps": true,
+    "Accent Color": "#FFD21E",
+    "Accent Size": 22,
+    "Drop Shadow Opacity": 45,
+    "Drop Shadow Size": 14
+  },
+  "layout": {
+    "maxWords": 4,
+    "maxChars": 14,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-Black"
+  ],
+  "suggest": {
+    "anim": "49"
+  },
+  "tip": "Thanh màu chạy dưới chữ, hợp tên phần",
+  "thumb": "gach-mau.jpg"
+}

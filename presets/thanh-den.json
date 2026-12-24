@@ -1,0 +1,63 @@
+{
+  "id": "thanh-den",
+  "name": "Black Bar",
+  "category": [
+    "clean",
+    "talking-head"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "42",
+      "file": "Black Bar"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Inter-Bold",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 20,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 72,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Highlight Color": "#FFD166",
+    "Highlight Font Size": 72,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": false,
+    "Drop Shadow Opacity": 0,
+    "Box Per Line": true,
+    "Box Color": "#0E0E10",
+    "Box Opacity": 100,
+    "X pad": 56,
+    "Y pad": 24,
+    "Roundness": 0
+  },
+  "layout": {
+    "maxWords": 8,
+    "maxChars": 20,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Inter-Bold"
+  ],
+  "suggest": {
+    "anim": "42"
+  },
+  "thumb": "thanh-den.jpg",
+  "tip": "Mỗi dòng một thanh đen, chữ trượt lên"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "lat-vao",
+  "name": "Two-Tone Flip",
+  "category": [
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "39",
+      "file": "Two-Tone Flip"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-ExtraBoldItalic",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 14,
+    "Base Color": "#FF8A3D",
+    "Base Font Size": 94,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": true,
+    "Enable Gradient": false,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 94,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": true,
+    "Extrude Color": "#5A1E0A",
+    "Extrude Depth": 16,
+    "Extrude Angle": 90,
+    "Drop Shadow Opacity": 0
+  },
+  "layout": {
+    "maxWords": 5,
+    "maxChars": 14,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-ExtraBoldItalic"
+  ],
+  "suggest": {
+    "anim": "39"
+  },
+  "thumb": "lat-vao.jpg",
+  "tip": "Cả câu màu cam, keyword trắng, chữ lật vào"
+}

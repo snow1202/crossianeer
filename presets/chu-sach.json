@@ -1,0 +1,59 @@
+{
+  "id": "chu-sach",
+  "name": "Clean",
+  "category": [
+    "clean",
+    "karaoke"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "27",
+      "file": "Clean"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Inter-Bold",
+  "highlight": {
+    "mode": "karaoke",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 20,
+    "Base Color": "#F5F5F2",
+    "Base Font Size": 78,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Highlight Color": "#F5F5F2",
+    "Highlight Font Size": 78,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": false,
+    "Drop Shadow Opacity": 45,
+    "Drop Shadow Size": 12,
+    "Upcoming Opacity": 0
+  },
+  "layout": {
+    "maxWords": 7,
+    "maxChars": 20,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Inter-Bold"
+  ],
+  "suggest": {
+    "highlight": "karaoke"
+  },
+  "thumb": "chu-sach.jpg",
+  "tip": "Từng từ hiện ra đúng lúc đọc"
+}

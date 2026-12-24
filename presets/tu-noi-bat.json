@@ -1,0 +1,57 @@
+{
+  "id": "tu-noi-bat",
+  "name": "Yellow Pop",
+  "category": [
+    "hook",
+    "karaoke",
+    "talking-head"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "38",
+      "file": "Yellow Pop"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-Black",
+  "highlight": {
+    "mode": "karaoke",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 15,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 74,
+    "Base Stroke Width": 11,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": true,
+    "Enable Gradient": false,
+    "Highlight Color": "#FFD43B",
+    "Highlight Font Size": 98,
+    "Highlight Stroke Width": 11,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": true
+  },
+  "layout": {
+    "maxWords": 4,
+    "maxChars": 15,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-Black"
+  ],
+  "suggest": {
+    "highlight": "karaoke"
+  },
+  "thumb": "tu-noi-bat.jpg",
+  "tip": "Từ đang đọc phóng to, đổi sang vàng"
+}

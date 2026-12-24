@@ -1,0 +1,58 @@
+{
+  "id": "nay-dam",
+  "name": "Sticker Pop",
+  "category": [
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "38",
+      "file": "Sticker Pop"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-Black",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 13,
+    "Base Color": "#16161A",
+    "Base Font Size": 98,
+    "Base Stroke Width": 20,
+    "Base Stroke Color": "#FFFFFF",
+    "Base All Caps": true,
+    "Enable Gradient": false,
+    "Highlight Color": "#E0218A",
+    "Highlight Font Size": 98,
+    "Highlight Stroke Width": 20,
+    "Highlight Stroke Color": "#FFFFFF",
+    "Highlight All Caps": true,
+    "Drop Shadow Opacity": 55,
+    "Drop Shadow Size": 14
+  },
+  "layout": {
+    "maxWords": 4,
+    "maxChars": 13,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-Black"
+  ],
+  "suggest": {
+    "anim": "38",
+    "animOut": false
+  },
+  "thumb": "nay-dam.jpg",
+  "tip": "Chữ đen viền trắng dày như sticker, pop lên khi hiện"
+}

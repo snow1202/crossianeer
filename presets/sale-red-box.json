@@ -1,0 +1,53 @@
+{
+  "id": "sale-red-box",
+  "name": "Sale Red Box",
+  "category": [
+    "sale"
+  ],
+  "lang": [
+    "en"
+  ],
+  "anims": [
+    {
+      "id": "39",
+      "file": "Sale Red Box"
+    }
+  ],
+  "textField": "Base Text",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 20,
+    "Base Color": "#1A1A1A",
+    "Base Font Size": 60,
+    "Base Stroke Width": 0,
+    "Base All Caps": true,
+    "Enable Gradient": false,
+    "Highlight Color": "#E5262B",
+    "Highlight Font Size": 66,
+    "Highlight Stroke Width": 0,
+    "Highlight All Caps": true,
+    "Box Color": "#FFFFFF",
+    "Box Opacity": 100,
+    "X pad": 28,
+    "Y pad": 18,
+    "Roundness": 14,
+    "Drop Shadow Opacity": 30
+  },
+  "layout": {
+    "maxWords": 4,
+    "maxChars": 20,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.72
+    ]
+  },
+  "fonts": [
+    "Montserrat"
+  ],
+  "thumb": "sale-red-box.jpg"
+}

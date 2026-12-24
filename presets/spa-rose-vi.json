@@ -1,0 +1,58 @@
+{
+  "id": "spa-rose-vi",
+  "name": "Spa Rose Glow (tiếng Việt)",
+  "category": [
+    "spa"
+  ],
+  "lang": [
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "27",
+      "file": "Spa Rose Glow"
+    }
+  ],
+  "textField": "Base Text",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 24,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 66,
+    "Base Stroke Color": "#5A3A3E",
+    "Base Stroke Width": 0,
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Gradient Start": "#F6C9CE",
+    "Gradient End": "#D98C98",
+    "Highlight Stroke Color": "#FFFFFF",
+    "Highlight Stroke Width": 0,
+    "Highlight Font Size": 66,
+    "Drop Shadow Opacity": 75,
+    "Box Opacity": 0,
+    "Highlight Color": "#FFE2A8",
+    "Glow Color": "#E58A9C",
+    "Glow Intensity": 35,
+    "Glow Radius": 60,
+    "Drop Shadow Color": "#7A2F40",
+    "Drop Shadow Size": 10
+  },
+  "layout": {
+    "maxWords": 5,
+    "maxChars": 24,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.74
+    ]
+  },
+  "fonts": [
+    "Montserrat"
+  ],
+  "thumb": "spa-rose-vi.jpg",
+  "tip": "Chữ trắng không viền, glow hồng mềm, đủ dấu tiếng Việt"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "nhan-chay",
+  "name": "Word Box",
+  "category": [
+    "karaoke",
+    "talking-head"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "27",
+      "file": "Word Box"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Heebo-Bold",
+  "highlight": {
+    "mode": "karaoke",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 18,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 78,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 78,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": false,
+    "Drop Shadow Opacity": 40,
+    "Word Box Color": "#C2410C",
+    "Word Box Opacity": 100,
+    "Word Box X pad": 34,
+    "Word Box Y pad": 4,
+    "Word Box Roundness": 36
+  },
+  "layout": {
+    "maxWords": 6,
+    "maxChars": 18,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Heebo-Bold"
+  ],
+  "suggest": {
+    "highlight": "karaoke"
+  },
+  "thumb": "nhan-chay.jpg",
+  "tip": "Box màu nhảy theo từ đang đọc"
+}

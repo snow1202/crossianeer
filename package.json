@@ -1,0 +1,9 @@
+{
+  "name": "crossianeer",
+  "version": "0.6.2",
+  "private": true,
+  "description": "Crossianeer — auto caption panel cho Premiere Pro",
+  "scripts": {
+    "test": "node --test --test-timeout=10000 --test-force-exit 'engine/test/*.test.js' 'server/test/*.test.js'"
+  }
+}

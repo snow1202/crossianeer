@@ -1,0 +1,74 @@
+{
+  "id": "bang-xien",
+  "name": "Slant Banner",
+  "category": [
+    "sale",
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "37",
+      "file": "Slant Banner"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-BlackItalic",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 14,
+    "Base Color": "#0B3D2E",
+    "Base Font Size": 84,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": true,
+    "Enable Gradient": true,
+    "Highlight Color": "#0B3D2E",
+    "Highlight Font Size": 84,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": true,
+    "Drop Shadow Opacity": 0,
+    "Gradient Start": "#0F7A55",
+    "Gradient End": "#06382A",
+    "Leading": 34,
+    "Box Per Line": true,
+    "Box Skew": 12,
+    "Box Color": "#C9F24B",
+    "Box Opacity": 100,
+    "X pad": 70,
+    "Y pad": 10,
+    "Roundness": 0,
+    "Box Stroke Color": "#0A0A0A",
+    "Box Stroke Width": 6,
+    "Extrude Color": "#0A0A0A",
+    "Extrude Depth": 18,
+    "Extrude Angle": 225,
+    "Sparkles": true,
+    "Highlight All": true
+  },
+  "layout": {
+    "maxWords": 5,
+    "maxChars": 14,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-BlackItalic"
+  ],
+  "thumb": "bang-xien.jpg",
+  "tip": "Banner nghiêng kéo ra từng dòng, có sao lấp lánh",
+  "suggest": {
+    "anim": "37"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ba-lop",
+  "name": "Triple Layer",
+  "category": [
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "41",
+      "file": "Triple Layer"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-Black",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 12,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 104,
+    "Base Stroke Width": 3,
+    "Base Stroke Color": "#15151A",
+    "Base All Caps": true,
+    "Enable Gradient": false,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 104,
+    "Highlight Stroke Width": 3,
+    "Highlight Stroke Color": "#15151A",
+    "Highlight All Caps": true,
+    "Drop Shadow Opacity": 0,
+    "Tilt": -4,
+    "Echo Offset": 16,
+    "Echo Angle": 80,
+    "Echo 1 Color": "#4CC9F0",
+    "Echo 2 Color": "#7B3FF2"
+  },
+  "layout": {
+    "maxWords": 4,
+    "maxChars": 12,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-Black"
+  ],
+  "suggest": {
+    "anim": "41"
+  },
+  "thumb": "ba-lop.jpg",
+  "tip": "Ba lớp màu xếp lệch nhau, nghiêng nhẹ"
+}

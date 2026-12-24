@@ -1,0 +1,16 @@
+CÀI CROSSIANEER
+
+Cần: Mac chip Apple (M1 trở lên), macOS @MINOS@ trở lên, Premiere Pro 2026 trở lên, trống 3 GB.
+Không cần mạng: mọi thứ đã nằm trong file zip.
+
+1. Giải nén toàn bộ file zip.
+2. Mở app Terminal, gõ chữ  bash  và một dấu cách, kéo file install.command vào cửa sổ Terminal, bấm Enter.
+   (Bấm đúp install.command cũng được, nhưng macOS có thể chặn file tải từ mạng.)
+3. Chờ tới khi thấy chữ "Xong", khoảng một phút.
+4. Thoát Premiere, mở lại, vào Window > UXP Plugins > Crossianeer.
+
+Cập nhật bản mới: làm lại đúng các bước trên. Máy đã cài rồi thì dùng gói "cap-nhat" cho nhẹ;
+nếu bộ cài báo cần gói đầy đủ thì lấy file zip không có chữ "cap-nhat".
+
+Bộ cài bật chế độ PlayerDebugMode của Adobe để Premiere nhận extension nội bộ chưa ký.
+Font còn thiếu (Montserrat, Inter, Heebo, DM Serif Display) được chép vào ~/Library/Fonts.

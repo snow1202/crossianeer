@@ -1,0 +1,62 @@
+{
+  "id": "truyen-tranh",
+  "name": "Comic Pop",
+  "category": [
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "38",
+      "file": "Comic Pop"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Inter-Black",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 16,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 88,
+    "Base Stroke Width": 10,
+    "Base Stroke Color": "#141414",
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Highlight Color": "#FF7A1A",
+    "Highlight Font Size": 88,
+    "Highlight Stroke Width": 10,
+    "Highlight Stroke Color": "#141414",
+    "Highlight All Caps": false,
+    "Drop Shadow Opacity": 0,
+    "Char Wobble": 4,
+    "Extrude Color": "#141414",
+    "Extrude Depth": 14,
+    "Extrude Angle": 135,
+    "Highlight All": true
+  },
+  "layout": {
+    "maxWords": 5,
+    "maxChars": 16,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Inter-Black"
+  ],
+  "suggest": {
+    "anim": "38",
+    "animOut": false
+  },
+  "thumb": "truyen-tranh.jpg",
+  "tip": "Từng từ pop lên, chớp trắng rồi đổi màu"
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Crossianeer MOGRT — extension CEP nhỏ ghi chữ / highlight / style vào clip Text All-In-One
+  (UXP ghi chữ MOGRT báo thành công nhưng mất khi render ở Premiere 27.0 → ghi bằng ExtendScript).
+  Nhận việc từ server Crossianeer (127.0.0.1:3040 /cep/poll), trả kết quả ở /cep/result.
+-->
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.crossian.crossianeer-mogrt" ExtensionBundleVersion="0.6.2"
+                   ExtensionBundleName="Crossianeer MOGRT" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ExtensionList>
+    <Extension Id="com.crossian.crossianeer-mogrt.panel" Version="0.6.2"/>
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList><Host Name="PPRO" Version="[25.0,99.9]"/></HostList>
+    <LocaleList><Locale Code="All"/></LocaleList>
+    <RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="9.0"/></RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="com.crossian.crossianeer-mogrt.panel">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <!-- Không có ScriptPath: host.jsx chỉ nạp khi có việc đầu tiên (an toàn lúc Premiere đang khởi động). -->
+          <CEFCommandLine>
+            <Parameter>--enable-nodejs</Parameter>
+            <Parameter>--mixed-context</Parameter>
+          </CEFCommandLine>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+          <StartOn>
+            <Event>com.adobe.csxs.events.ApplicationActivate</Event>
+            <Event>applicationActivate</Event>
+          </StartOn>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>Crossianeer MOGRT</Menu>
+          <Geometry>
+            <Size><Height>120</Height><Width>280</Width></Size>
+            <MinSize><Height>60</Height><Width>180</Width></MinSize>
+          </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

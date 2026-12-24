@@ -1,0 +1,67 @@
+{
+  "id": "khoi-ngoc",
+  "name": "Jade Box",
+  "category": [
+    "talking-head",
+    "karaoke"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "01",
+      "file": "Jade Box"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Heebo-ExtraBold",
+  "highlight": {
+    "mode": "karaoke",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 16,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 76,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 76,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": false,
+    "Drop Shadow Opacity": 0,
+    "Upcoming Opacity": 30,
+    "Box Color": "#12907F",
+    "Box Color 2": "#0A5C63",
+    "Box Gradient": true,
+    "Box Opacity": 100,
+    "X pad": 110,
+    "Y pad": 90,
+    "Roundness": 36,
+    "Box Stroke Color": "#FFFFFF",
+    "Box Stroke Width": 9
+  },
+  "layout": {
+    "maxWords": 8,
+    "maxChars": 16,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Heebo-ExtraBold"
+  ],
+  "suggest": {
+    "highlight": "karaoke"
+  },
+  "thumb": "khoi-ngoc.jpg",
+  "tip": "Box gradient xanh ngọc có viền, từ chưa đọc thì mờ"
+}

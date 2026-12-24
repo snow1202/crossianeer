@@ -1,0 +1,64 @@
+{
+  "id": "nhan-trang",
+  "name": "White Label",
+  "category": [
+    "talking-head",
+    "karaoke"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "42",
+      "file": "White Label"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Heebo-Bold",
+  "highlight": {
+    "mode": "karaoke",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 18,
+    "Base Color": "#171A1F",
+    "Base Font Size": 74,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Highlight Color": "#171A1F",
+    "Highlight Font Size": 74,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": false,
+    "Drop Shadow Opacity": 0,
+    "Upcoming Opacity": 45,
+    "Box Per Line": true,
+    "Box Color": "#FFF7EB",
+    "Box Opacity": 100,
+    "X pad": 64,
+    "Y pad": 26,
+    "Roundness": 34
+  },
+  "layout": {
+    "maxWords": 8,
+    "maxChars": 18,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Heebo-Bold"
+  ],
+  "suggest": {
+    "highlight": "karaoke"
+  },
+  "thumb": "nhan-trang.jpg",
+  "tip": "Box trắng ôm từng dòng, từ chưa đọc thì mờ"
+}

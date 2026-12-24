@@ -1,0 +1,57 @@
+{
+  "id": "so-lon",
+  "name": "Big Number",
+  "category": [
+    "sale",
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "48",
+      "file": "Big Number"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-BlackItalic",
+  "highlight": {
+    "mode": "none",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 8,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 92,
+    "Highlight Color": "#FFD21E",
+    "Highlight Font Size": 300,
+    "Base All Caps": true,
+    "Highlight All Caps": true,
+    "Drop Shadow Opacity": 45,
+    "Drop Shadow Size": 14
+  },
+  "layout": {
+    "maxWords": 5,
+    "maxChars": 16,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-BlackItalic"
+  ],
+  "suggest": {
+    "anim": "48"
+  },
+  "tip": "Từ đầu tiên thành số lớn, phần còn lại nằm bên cạnh, ví dụ \"4 days to go\"",
+  "labels": {
+    "hl": "Từ đầu tiên"
+  },
+  "thumb": "so-lon.jpg"
+}

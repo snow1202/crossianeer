@@ -1,0 +1,60 @@
+{
+  "id": "giay-xe",
+  "name": "Torn Paper",
+  "category": [
+    "talking-head",
+    "clean"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "39",
+      "file": "Torn Paper"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Inter-ExtraBoldItalic",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 16,
+    "Base Color": "#22252B",
+    "Base Font Size": 76,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Highlight Color": "#C62828",
+    "Highlight Font Size": 76,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": false,
+    "Drop Shadow Opacity": 0,
+    "Box Color": "#F6F1E4",
+    "Box Opacity": 100,
+    "X pad": 130,
+    "Y pad": 100,
+    "Roundness": 6,
+    "Box Rough": 26
+  },
+  "layout": {
+    "maxWords": 6,
+    "maxChars": 16,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Inter-ExtraBoldItalic"
+  ],
+  "thumb": "giay-xe.jpg",
+  "tip": "Nền giấy xé, rung nhẹ"
+}

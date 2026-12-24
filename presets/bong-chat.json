@@ -1,0 +1,51 @@
+{
+  "id": "bong-chat",
+  "name": "Chat Bubble",
+  "category": [
+    "talking-head",
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "48",
+      "file": "Chat Bubble"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Inter-Bold",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 22,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 66,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 66,
+    "Box Color": "#111418"
+  },
+  "layout": {
+    "maxWords": 8,
+    "maxChars": 22,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Inter-Bold"
+  ],
+  "suggest": {
+    "anim": "48"
+  },
+  "tip": "Bong bóng tin nhắn",
+  "thumb": "bong-chat.jpg"
+}

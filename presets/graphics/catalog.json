@@ -1,0 +1,222 @@
+{
+ "_": "Thư viện dựng sẵn của tab Banner. index = thứ tự trong ô chọn của file .mogrt (đếm từ 1). tone light → chữ đen, dark → chữ trắng. colors = số màu chọn được (0: màu cố định). fill = màu phủ kín nút, chữ tự đổi đen / trắng theo độ sáng.",
+ "cats": [
+  {
+   "id": "seasonal",
+   "label": "Seasonal"
+  },
+  {
+   "id": "sale",
+   "label": "Sale"
+  }
+ ],
+ "banner": {
+  "mogrt": "Banner v6 Seasonal",
+  "menu": "Background",
+  "items": [
+   {
+    "id": "christmas-dark",
+    "name": "Christmas Dark",
+    "menu": "Christmas - Dark",
+    "index": 14,
+    "cat": "seasonal",
+    "tone": "dark"
+   },
+   {
+    "id": "christmas-light",
+    "name": "Christmas Light",
+    "menu": "Christmas - Light",
+    "index": 13,
+    "cat": "seasonal",
+    "tone": "light"
+   },
+   {
+    "id": "new-year-dark",
+    "name": "New Year Dark",
+    "menu": "New Year - Dark",
+    "index": 2,
+    "cat": "seasonal",
+    "tone": "dark"
+   },
+   {
+    "id": "new-year-light",
+    "name": "New Year Light",
+    "menu": "New Year - Light",
+    "index": 1,
+    "cat": "seasonal",
+    "tone": "light"
+   },
+   {
+    "id": "black-friday-dark",
+    "name": "Black Friday Dark",
+    "menu": "Black Friday - Dark",
+    "index": 10,
+    "cat": "sale",
+    "tone": "dark"
+   },
+   {
+    "id": "black-friday-light",
+    "name": "Black Friday Light",
+    "menu": "Black Friday - Light",
+    "index": 9,
+    "cat": "sale",
+    "tone": "light"
+   },
+   {
+    "id": "cyber-monday-dark",
+    "name": "Cyber Monday Dark",
+    "menu": "Cyber Monday - Dark",
+    "index": 12,
+    "cat": "sale",
+    "tone": "dark"
+   },
+   {
+    "id": "cyber-monday-light",
+    "name": "Cyber Monday Light",
+    "menu": "Cyber Monday - Light",
+    "index": 11,
+    "cat": "sale",
+    "tone": "light"
+   },
+   {
+    "id": "red-1",
+    "name": "Red 1",
+    "menu": "Red 1",
+    "index": 15,
+    "cat": "sale",
+    "tone": "dark"
+   },
+   {
+    "id": "red-2",
+    "name": "Red 2",
+    "menu": "Red 2",
+    "index": 16,
+    "cat": "sale",
+    "tone": "dark"
+   },
+   {
+    "id": "golden-1",
+    "name": "Golden 1",
+    "menu": "Golden 1",
+    "index": 17,
+    "cat": "sale",
+    "tone": "light"
+   },
+   {
+    "id": "golden-2",
+    "name": "Golden 2",
+    "menu": "Golden 2",
+    "index": 18,
+    "cat": "sale",
+    "tone": "light"
+   },
+   {
+    "id": "valentines-day-dark",
+    "name": "Valentine's Day Dark",
+    "menu": "Valentine's Day - Dark",
+    "index": 4,
+    "cat": "seasonal",
+    "tone": "dark"
+   },
+   {
+    "id": "valentines-day-light",
+    "name": "Valentine's Day Light",
+    "menu": "Valentine's Day - Light",
+    "index": 3,
+    "cat": "seasonal",
+    "tone": "light"
+   },
+   {
+    "id": "mothers-day-dark",
+    "name": "Mother's Day Dark",
+    "menu": "Mother's Day - Dark",
+    "index": 6,
+    "cat": "seasonal",
+    "tone": "dark"
+   },
+   {
+    "id": "mothers-day-light",
+    "name": "Mother's Day Light",
+    "menu": "Mother's Day - Light",
+    "index": 5,
+    "cat": "seasonal",
+    "tone": "light"
+   },
+   {
+    "id": "halloween-dark",
+    "name": "Halloween Dark",
+    "menu": "Halloween - Dark",
+    "index": 8,
+    "cat": "seasonal",
+    "tone": "dark"
+   },
+   {
+    "id": "halloween-light",
+    "name": "Halloween Light",
+    "menu": "Halloween - Light",
+    "index": 7,
+    "cat": "seasonal",
+    "tone": "light"
+   }
+  ]
+ },
+ "button": {
+  "mogrt": "Button v4",
+  "menu": "Button Style",
+  "items": [
+   {
+    "id": "gradient",
+    "name": "Gradient",
+    "menu": "Gradient",
+    "index": 1,
+    "colors": 2,
+    "fill": true
+   },
+   {
+    "id": "3d-glossy",
+    "name": "3D Glossy",
+    "menu": "3D Glossy",
+    "index": 2,
+    "colors": 1,
+    "fill": true
+   },
+   {
+    "id": "gold-metallic",
+    "name": "Gold Metallic",
+    "menu": "Gold Metallic",
+    "index": 3,
+    "colors": 0
+   },
+   {
+    "id": "shine-sweep",
+    "name": "Shine Sweep",
+    "menu": "Shine Sweep",
+    "index": 4,
+    "colors": 1,
+    "fill": true
+   },
+   {
+    "id": "gradient-flow",
+    "name": "Gradient Flow",
+    "menu": "Gradient Flow",
+    "index": 5,
+    "colors": 2,
+    "fill": true
+   },
+   {
+    "id": "glass",
+    "name": "Glass",
+    "menu": "Glass",
+    "index": 6,
+    "colors": 0
+   },
+   {
+    "id": "pill-arrow",
+    "name": "Pill + Arrow",
+    "menu": "Pill + Arrow",
+    "index": 7,
+    "colors": 1
+   }
+  ]
+ }
+}

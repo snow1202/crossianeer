@@ -1,0 +1,51 @@
+{
+  "id": "hop-mo",
+  "name": "Fade Box",
+  "category": [
+    "talking-head"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "46",
+      "file": "Fade Box"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Inter-Bold",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 24,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 62,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 62,
+    "Box Color": "#0B0D10",
+    "Accent Color": "#FFD21E"
+  },
+  "layout": {
+    "maxWords": 10,
+    "maxChars": 24,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Inter-Bold"
+  ],
+  "suggest": {
+    "anim": "46"
+  },
+  "tip": "Hộp đen mờ dần sang phải, hợp giải thích và số liệu",
+  "thumb": "hop-mo.jpg"
+}

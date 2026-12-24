@@ -1,0 +1,53 @@
+{
+  "id": "danh-sach",
+  "name": "Checklist",
+  "category": [
+    "clean",
+    "talking-head"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "52",
+      "file": "Checklist"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Inter-Bold",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 22,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 68,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 68,
+    "Accent Color": "#22C55E",
+    "Drop Shadow Opacity": 45,
+    "Drop Shadow Size": 14
+  },
+  "layout": {
+    "maxWords": 8,
+    "maxChars": 22,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Inter-Bold"
+  ],
+  "suggest": {
+    "anim": "52"
+  },
+  "tip": "Mỗi dòng một dấu tích, hiện lần lượt. Muốn nhiều dòng trong một caption: mở Sửa chữ, gõ dấu | giữa các ý, tối đa 6 ý",
+  "thumb": "danh-sach.jpg"
+}

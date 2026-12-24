@@ -1,0 +1,60 @@
+{
+  "id": "go-may",
+  "name": "Typewriter",
+  "category": [
+    "clean",
+    "talking-head"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "43",
+      "file": "Typewriter"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Heebo-Bold",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 18,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 80,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": false,
+    "Enable Gradient": false,
+    "Highlight Color": "#9BE7FF",
+    "Highlight Font Size": 80,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": false,
+    "Drop Shadow Opacity": 45
+  },
+  "layout": {
+    "maxWords": 7,
+    "maxChars": 18,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Heebo-Bold"
+  ],
+  "suggest": {
+    "anim": "43"
+  },
+  "thumb": "go-may.jpg",
+  "tip": "Gõ từng chữ, có con trỏ nhấp nháy, không có box text",
+  "extra": {
+    "Cursor": true
+  }
+}

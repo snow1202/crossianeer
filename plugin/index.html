@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="cx">
+<div id="app">
+  <nav class="tabs">
+    <div role="button" tabindex="0" class="btn tab on" data-tab="create" data-tip="Nghe giọng nói, khớp với script và đặt caption lên timeline.">Tạo caption</div>
+    <div role="button" tabindex="0" class="btn tab" data-tab="styles" data-tip="Chọn kiểu chữ và animation. Dùng cho caption sắp tạo, hoặc Replace cho clip caption đang chọn trên timeline.">Kiểu chữ</div>
+    <div role="button" tabindex="0" class="btn tab" data-tab="update" data-tip="Sửa chữ của caption đang có trên sequence mà không phải tạo lại.">Sửa chữ</div>
+    <div role="button" tabindex="0" class="btn tab" data-tab="banner" data-tip="Đặt banner sale và nút CTA lên video. Thêm được banner PNG của bạn vào thư viện.">Banner</div>
+  </nav>
+
+  <div class="body">
+    <div class="center">
+    <!-- Tab Kiểu chữ: hai nút Style / Animation đứng yên, chỉ thư viện bên dưới cuộn -->
+    <div id="lib-bar" class="lib-bar hidden">
+      <div class="seg lib-seg" id="lib">
+        <div role="button" tabindex="0" class="btn on" data-v="style" data-tip="Font, màu, cỡ, viền chữ và cách highlight.">Style</div>
+        <div role="button" tabindex="0" class="btn" data-v="anim" data-tip="Animation của riêng Style đang chọn. Rê chuột lên một ô để xem chuyển động.">Animation</div>
+      </div>
+    </div>
+    <main id="pages">
+      <!-- Tạo caption -->
+      <section class="page on" id="page-create">
+        <div class="step">
+          <div class="step-head"><span class="num">1</span><span class="title">Nguồn text</span><span class="sum" id="sum-source"></span></div>
+          <div class="seg" id="mode">
+            <div role="button" tabindex="0" data-v="script" class="btn on" data-tip="Dán script đã viết sẵn. Caption giữ đúng chữ, chính tả của script; Whisper chỉ dùng để lấy timing.">Dán script</div>
+            <div role="button" tabindex="0" class="btn" data-v="auto" data-tip="Không có script: Whisper tự nghe và viết ra text.">Transcribe</div>
+            <div role="button" tabindex="0" class="btn" data-v="srt" data-tip="Nhập file phụ đề .srt / .vtt có sẵn: caption đặt đúng timing và đúng chữ trong file, không cần nghe lại.">File SRT</div>
+          </div>
+          <div id="script-box">
+            <textarea id="script" placeholder="Dán script vào đây. Mỗi dòng là một caption.&#10;Muốn highlight từ nào thì bọc trong dấu sao: and *THIS* is what she noticed" data-tip="Mỗi dòng là một caption. Bọc từ cần highlight trong *dấu sao*. Câu bị cắt khỏi video sẽ được báo, không làm lệch các câu khác."></textarea>
+            <div class="script-bar">
+              <div class="hint" id="script-count"></div>
+              <div role="button" tabindex="0" class="btn link hidden" id="undo-split" data-tip="Trả script về như trước khi ngắt câu.">Hoàn tác</div>
+              <div role="button" tabindex="0" class="btn link" id="ai-split" data-tip="Script là một đoạn liền hoặc có dòng dài? Claude chia thành các dòng caption tự nhiên (ngắt sau dấu câu, không để &quot;the / và&quot; cuối dòng). Chữ, dấu câu và *keyword* giữ nguyên như bạn viết; xem lại rồi sửa tay nếu cần."><span class="ico">✨</span><span>AI ngắt câu</span></div>
+            </div>
+          </div>
+          <div id="srt-box" class="hidden">
+            <div class="srt-pick">
+              <div role="button" tabindex="0" class="btn" id="srt-open" data-tip="Chọn file phụ đề .srt hoặc .vtt (xuất từ Premiere, CapCut, Rev…). Timing tính từ đầu sequence. Muốn highlight từ nào thì sửa file, bọc từ đó trong *dấu sao*.">Chọn file .srt / .vtt</div>
+              <div class="hint" id="srt-info">Chưa chọn file</div>
+            </div>
+          </div>
+          <div class="row" id="row-track">
+            <label data-tip="Track có giọng nói. Crossianeer tự đoán track voice; đừng chọn track nhạc hoặc SFX.">Track voice</label>
+            <select id="track"></select>
+            <div role="button" tabindex="0" class="btn icon" id="refresh" data-tip="Đọc lại timeline (sau khi thêm, xoá hay đổi clip).">⟳</div>
+          </div>
+          <div class="row" id="row-lang">
+            <label data-tip="Ngôn ngữ của giọng nói. Chọn đúng thì Whisper nghe chính xác hơn.">Ngôn ngữ</label>
+            <select id="lang"><option value="en" selected>Tiếng Anh</option><option value="vi">Tiếng Việt</option><option value="auto">Auto</option></select>
+            <div role="button" tabindex="0" class="btn ghost" id="open-glossary" data-tip="Từ Whisper hay nghe sai (tên thương hiệu, sản phẩm) và cách viết đúng.">Từ điển</div>
+          </div>
+          <div class="srt-pick hidden" id="row-export">
+            <div role="button" tabindex="0" class="btn" id="srt-save" data-tip="Transcribe track voice rồi lưu thành file phụ đề .srt, không đặt gì lên timeline. Cách ngắt dòng và snap lấy theo mục 2 và 3, timing tính từ đầu sequence.">Xuất .srt</div>
+            <div class="hint">Chỉ lưu file, không đặt lên timeline</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="num">2</span><span class="title">Kiểu chữ</span><span class="sum" id="sum-style"></span></div>
+          <div class="row">
+            <div class="mini" id="style-mini" data-tip="Kiểu chữ đang dùng. Bấm để chọn kiểu khác."></div>
+            <div role="button" tabindex="0" class="btn ghost" id="goto-styles" data-tip="Mở tab Kiểu chữ để chọn kiểu khác.">Đổi kiểu chữ</div>
+          </div>
+          <div class="row" id="row-par">
+            <label data-tip="Màu, cỡ chữ, viền, box… của riêng Style đang chọn. Mỗi Style có những thông số khác nhau và được nhớ riêng.">Thông số</label>
+            <div role="button" tabindex="0" class="btn gbtn" id="par-open" data-tip="Mở hoặc thu gọn bảng thông số của Style."></div>
+          </div>
+          <div id="par-box" class="grad-box hidden">
+            <div class="seg" id="par-seg"></div>
+            <div id="par-list"></div>
+            <div id="par-cp" class="cp hidden"></div>
+            <div class="gact">
+              <div role="button" tabindex="0" class="btn" id="par-off" data-tip="Trả mọi thông số về giá trị gốc của Style. Gradient đã chọn vẫn giữ.">Về gốc</div>
+              <div role="button" tabindex="0" class="btn main" id="par-full" data-tip="Đổi các clip caption đang chọn trên timeline sang Style, animation, màu và thông số đang thấy ở mục 2 này. Giữ nguyên chữ, timing, từ highlight và vị trí.">Đổi clip đang chọn</div>
+            </div>
+          </div>
+          <div class="row" id="row-grad">
+            <label data-tip="Thay màu của kiểu chữ đang dùng bằng một gradient có sẵn. Không chọn thì giữ màu gốc của kiểu.">Gradient</label>
+            <div role="button" tabindex="0" class="btn gbtn" id="grad-open" data-tip="Mở hoặc thu gọn bảng màu."></div>
+          </div>
+          <div id="grad-box" class="grad-box hidden">
+            <div class="seg" id="grad-to">
+              <div role="button" tabindex="0" class="btn on" data-v="hl" id="grad-hl" data-tip="Đổi màu của từ được highlight. Màu chạy từ trên xuống dưới.">Highlight</div>
+              <div role="button" tabindex="0" class="btn" data-v="box" id="grad-bx" data-tip="Đổi màu box nằm sau chữ. Màu chạy từ trái sang phải.">Box text</div>
+            </div>
+            <div class="gact">
+              <div role="button" tabindex="0" class="btn" id="grad-swap" data-tip="Đổi chỗ hai màu.">Đảo màu</div>
+              <div role="button" tabindex="0" class="btn" id="grad-off" data-tip="Bỏ gradient đã chọn, dùng lại màu có sẵn của kiểu chữ.">Về màu gốc</div>
+            </div>
+            <div class="chips" id="grad-chips"></div>
+            <div class="glist" id="grad-list"></div>
+            <div id="grad-ends"></div>
+            <div class="glabel">Áp cho clip đang chọn trên timeline</div>
+            <div class="gact" id="grad-act">
+              <div role="button" tabindex="0" class="btn main" id="grad-paint" data-tip="Chỉ đổi màu của các clip caption đang chọn. Font, cỡ và animation giữ nguyên.">Chỉ đổi màu</div>
+              <div role="button" tabindex="0" class="btn main" id="grad-full" data-tip="Đổi các clip caption đang chọn sang kiểu chữ, animation và màu đang thấy ở mục 2 này. Giữ nguyên chữ, timing, từ highlight và vị trí.">Đổi cả kiểu + màu</div>
+            </div>
+          </div>
+          <div class="row">
+            <label data-tip="Không: chỉ hiện chữ. Keyword: highlight các từ bọc *dấu sao* trong script. Karaoke: highlight chạy qua từng từ trong lúc đọc câu.">Highlight</label>
+            <div class="seg small" id="highlight">
+              <div role="button" tabindex="0" class="btn" data-v="none" data-tip="Chỉ hiện chữ, không highlight.">Không</div>
+              <div role="button" tabindex="0" data-v="keyword" class="btn on" data-tip="Highlight từ bọc *dấu sao* trong script suốt dòng caption.">Keyword</div>
+              <div role="button" tabindex="0" class="btn" data-v="karaoke" data-tip="Highlight chạy qua từng từ, chia đều theo độ dài câu. Mỗi câu là một clip: kéo dài, cắt ngắn hay sửa chữ ngay trên timeline đều được.">Karaoke</div>
+            </div>
+          </div>
+          <div class="row" id="row-break">
+            <label data-tip="Giữ dòng: mỗi dòng trong ô script (bạn tự ngắt hoặc AI ngắt) là một caption. Chia ngắn: vẫn giữ chỗ bạn ngắt, nhưng cắt mỗi dòng tiếp thành cụm tối đa N từ — kiểu caption 2–3 chữ nhảy liên tục.">Ngắt dòng</label>
+            <div class="seg small" id="break">
+              <div role="button" tabindex="0" data-v="sentence" class="btn on" data-tip="Mỗi dòng trong ô script là một caption, giữ nguyên chỗ bạn đã ngắt (chỉ chia khi dòng dài quá sức chứa của kiểu chữ).">Giữ dòng</div>
+              <div role="button" tabindex="0" class="btn" data-v="rules" data-tip="Cắt mỗi dòng thành cụm ngắn tối đa N từ (chọn ở ô bên cạnh), ưu tiên cắt ở dấu câu và chỗ ngừng nói. Không gộp hai dòng làm một.">Chia ngắn</div>
+            </div>
+            <select id="words" class="narrow" data-tip="Số từ tối đa mỗi dòng khi tự chia."><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="num">3</span><span class="title">Đặt lên timeline</span><span class="sum" id="sum-place"></span></div>
+          <div class="row">
+            <label data-tip="Track video để đặt caption. Track mới: dùng track trống đầu tiên phía trên V1, không có thì thêm track.">Track</label>
+            <select id="dest"></select>
+          </div>
+          <div class="row check">
+            <div role="checkbox" tabindex="0" aria-checked="true" class="cb" id="snap" data-tip="Mép caption lệch không quá 0,35 giây so với điểm cắt trên V1 thì snap vào điểm cắt, cho caption đổi cùng lúc với hình."><span class="box"><span>✓</span></span><span class="lbl">Snap vào điểm cắt video</span></div>
+          </div>
+          <div class="row check">
+            <div role="checkbox" tabindex="0" aria-checked="true" class="cb" id="replace" data-tip="Khi đặt vào track đã có caption Crossianeer cũ trong khoảng này thì xoá caption cũ trước."><span class="box"><span>✓</span></span><span class="lbl">Thay caption cũ của Crossianeer</span></div>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" class="btn primary" id="run" data-tip="Đọc audio track voice, transcribe, khớp script rồi đặt caption lên timeline.">Tạo caption</div>
+        <div id="progress" class="progress hidden">
+          <div class="steps" id="psteps"></div>
+          <div role="button" tabindex="0" class="btn ghost small" id="stop" data-tip="Dừng việc đang chạy. Caption đã đặt vẫn giữ.">Dừng</div>
+        </div>
+        <div id="result" class="result hidden"></div>
+      </section>
+
+      <!-- Kiểu chữ -->
+      <section class="page" id="page-styles">
+        <div class="row" id="lib-find">
+          <input id="search" placeholder="Tìm kiểu chữ" data-tip="Gõ tên để lọc.">
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="grid" id="grid"></div>
+        <div class="hint" id="styles-hint"></div>
+      </section>
+
+      <!-- Sửa chữ -->
+      <section class="page" id="page-update">
+        <div class="edit-head">
+          <span id="edit-title" class="edit-title"></span>
+          <div role="button" tabindex="0" class="btn icon" id="edit-refresh" data-tip="Đọc lại caption từ sequence đang mở. Dòng bạn đang sửa dở vẫn giữ.">⟳</div>
+        </div>
+        <p class="hint" id="edit-hint"></p>
+        <div id="edit-list" class="edit-list"></div>
+      </section>
+
+      <!-- Banner + Button -->
+      <section class="page" id="page-banner">
+        <div class="seg lib-seg" id="gfx-kind">
+          <div role="button" tabindex="0" class="btn on" data-v="banner" data-tip="Dải sale nằm ở mép trên hoặc mép dưới video.">Banner</div>
+          <div role="button" tabindex="0" class="btn" data-v="button" data-tip="Nút CTA cho Endcard: SHOP NOW, GET 50% OFF… Rê chuột lên một ô để xem chuyển động.">Button</div>
+        </div>
+        <div id="gfx-drop" class="drop">
+          <div class="drop-t">Kéo banner PNG, JPG hoặc MOGRT vào đây</div>
+          <div class="gact">
+            <div role="button" tabindex="0" class="btn" id="gfx-from-project" data-tip="Chọn file banner trong Project panel rồi bấm nút này. Chọn được nhiều file một lúc.">Lấy từ Project</div>
+            <div role="button" tabindex="0" class="btn" id="gfx-from-disk" data-tip="Chọn file trên máy bằng Finder.">Chọn file</div>
+          </div>
+        </div>
+        <div class="chips" id="gfx-chips"></div>
+        <div class="grid" id="gfx-grid"></div>
+        <div class="hint" id="gfx-hint"></div>
+      </section>
+    </main>
+    <!-- Tab Sửa chữ: nút lưu ghim ở đáy để danh sách dài vẫn luôn thấy -->
+    <div id="edit-bar" class="style-bar hidden">
+      <div role="button" tabindex="0" class="btn primary" id="do-update" data-tip="Ghi các dòng đã sửa vào caption trên timeline. Kiểu chữ, vị trí và timing giữ nguyên.">Lưu lên timeline</div>
+    </div>
+    <!-- Tab Banner: thiết lập + nút đặt ghim ở đáy, thư viện cuộn phía trên -->
+    <div id="gfx-bar" class="style-bar hidden">
+      <div role="button" tabindex="0" class="btn" id="gfx-more" data-tip="Mở hoặc thu gọn phần thiết lập."></div>
+      <div id="gfx-pv" class="gfx-pv hidden"><div class="thumb gthumb"></div></div>
+      <div class="gfx-set">
+        <div class="row" id="gr-percent"><label data-tip="Số phần trăm giảm giá.">Giảm giá</label><input id="g-percent" class="num-in" maxlength="3" data-tip="Chỉ gõ số, ví dụ 80."><span class="unit">% OFF</span></div>
+        <div class="row" id="gr-message"><label data-tip="Dòng chữ bên phải số giảm giá.">Message</label><input id="g-message"></div>
+        <div class="row" id="gr-text"><label data-tip="Chữ trên nút.">Text</label><input id="g-text"></div>
+        <div class="row" id="gr-color"><label>Màu</label><div class="sws" id="g-color"></div></div>
+        <div id="gc-box" class="grad-box cp hidden"></div>
+        <div class="row" id="gr-grad"><label data-tip="Hai màu nền của nút, chạy từ trái sang phải.">Gradient</label><div role="button" tabindex="0" class="btn gbtn" id="gb-open" data-tip="Mở hoặc thu gọn bảng màu."></div></div>
+        <div id="gb-box" class="grad-box hidden">
+          <div class="gact">
+            <div role="button" tabindex="0" class="btn" id="gb-swap" data-tip="Đổi chỗ hai màu.">Đảo màu</div>
+            <div role="button" tabindex="0" class="btn" id="gb-off" data-tip="Quay lại đỏ và cam ban đầu.">Về màu gốc</div>
+          </div>
+          <div class="chips" id="gb-chips"></div>
+          <div class="glist" id="gb-list"></div>
+          <div id="gb-ends"></div>
+        </div>
+        <div class="row" id="gr-fx"><label data-tip="Ô trái: cách nút xuất hiện. Ô phải: chuyển động lặp lại sau khi nút đã hiện.">Animation</label><select id="g-intro"></select><select id="g-idle"></select></div>
+        <div class="row" id="gr-cursor"><label data-tip="Con trỏ bay vào bấm nút một lần.">Con trỏ</label><div class="seg small" id="g-cursor">
+          <div role="button" tabindex="0" class="btn" data-v="none">Không</div><div role="button" tabindex="0" class="btn" data-v="hand">Bàn tay</div><div role="button" tabindex="0" class="btn" data-v="arrow">Mũi tên</div></div></div>
+        <div class="row" id="gr-pos"><label>Vị trí</label><div class="seg small" id="g-pos"></div></div>
+        <div class="row" id="gr-span"><label>Thời lượng</label><div class="seg small" id="g-span"></div></div>
+      </div>
+      <div class="act">
+        <div role="button" tabindex="0" class="btn" id="gfx-edit" data-tip="Đổi các clip banner hoặc button đang chọn trên timeline theo mẫu và thiết lập ở đây. Giữ nguyên chỗ và độ dài clip.">Áp cho clip đang chọn</div>
+        <div role="button" tabindex="0" class="btn primary" id="gfx-put">Đặt banner</div>
+      </div>
+    </div>
+    <!-- Tab Kiểu chữ: thanh nút ghim ở đáy, không cuộn theo danh sách -->
+    <div id="style-bar" class="style-bar hidden">
+        <div id="replace-menu" class="replace-menu hidden">
+          <div class="row">
+            <label data-tip="Chỉ đổi caption do Crossianeer tạo trên track này; clip khác giữ nguyên.">Trên track</label>
+            <select id="replace-track"></select>
+          </div>
+          <div role="button" tabindex="0" class="btn primary" id="replace-all" data-tip="Đổi tất cả caption Crossianeer trên track đã chọn sang kiểu chữ và animation đang chọn, màu gốc của kiểu. Cmd+Z để lấy lại.">Replace All</div>
+        </div>
+        <div id="pick-now" class="pick-now" data-tip="Replace sẽ áp đúng những thứ này. Muốn màu khác thì đổi ở mục 2 của tab Tạo caption."></div>
+        <div class="act">
+          <div role="button" tabindex="0" class="btn" id="use-style" data-tip="Về tab Tạo caption với kiểu chữ và animation này, đổi màu và highlight ở đó. Bấm đúp vào một ô cũng được. Không đổi gì trên timeline.">Dùng kiểu này</div>
+          <div role="button" tabindex="0" class="btn" id="add-style" data-tip="Đặt một clip chữ mẫu tại playhead, trên track trống, không đè lên layer nào. Đang ở Style: chữ đứng yên. Đang ở Animation: kèm animation đang chọn. Màu gốc của kiểu.">Add to Timeline</div>
+          <div class="split">
+            <div role="button" tabindex="0" class="btn primary" id="replace-sel" data-tip="Đổi các clip caption đang chọn trên timeline sang kiểu chữ và animation đang chọn, màu gốc của kiểu. Giữ nguyên chữ, timing, từ highlight và vị trí.">Replace Selection</div>
+            <div role="button" tabindex="0" class="btn primary" id="replace-more" data-tip="Đổi mọi caption trên một track.">▾</div>
+          </div>
+        </div>
+    </div>
+    </div>
+
+    <aside class="tools">
+      <div class="tools-title">Công cụ</div>
+      <div role="button" tabindex="0" class="btn" id="copy-style" data-tip="Chọn một clip caption trên timeline rồi bấm: chép màu, cỡ, viền, bóng của clip đó.">Copy style</div>
+      <div role="button" tabindex="0" class="btn" id="paste-style" data-tip="Dán style đã chép vào các clip caption đang chọn.">Paste style</div>
+      <div role="button" tabindex="0" class="btn" id="sync-all" data-tip="Dán style đã chép (hoặc của clip đang chọn) vào mọi caption Crossianeer trên sequence.">Paste tất cả</div>
+    </aside>
+  </div>
+
+  <footer>
+    <span class="dot" id="dot"></span><span id="engine" data-tip="Trạng thái Crossianeer server chạy trên máy này.">Đang kết nối…</span>
+    <span class="spacer"></span>
+    <span class="ver" id="ver">v0.5.0</span>
+    <div role="button" tabindex="0" class="btn icon" id="open-settings" data-tip="Cài đặt.">⚙</div>
+    <div role="button" tabindex="0" class="btn icon" id="open-help" data-tip="Hướng dẫn nhanh.">?</div>
+  </footer>
+</div>
+
+<div class="overlay hidden" id="dlg">
+  <div class="dialog">
+    <div class="dlg-title" id="dlg-title"></div>
+    <div id="dlg-body"></div>
+    <div class="dlg-actions"><div role="button" tabindex="0" class="btn ghost" id="dlg-cancel">Đóng</div><div role="button" tabindex="0" class="btn primary inline" id="dlg-ok">Lưu</div></div>
+  </div>
+</div>
+<div id="tip" class="tip hidden"></div>
+<div id="toast" class="toast hidden"></div>
+<script src="js/api.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/highlight.js"></script>
+<script src="js/palettes.js"></script>
+<script src="js/colors.js"></script>
+<script src="js/params.js"></script>
+<script src="js/main.js"></script>
+<script src="js/picker.js"></script>
+<script src="js/banner.js"></script>
+</body>
+</html>

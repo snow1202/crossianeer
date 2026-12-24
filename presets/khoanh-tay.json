@@ -1,0 +1,53 @@
+{
+  "id": "khoanh-tay",
+  "name": "Hand Circle",
+  "category": [
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "50",
+      "file": "Hand Circle"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-Black",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 14,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 88,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 88,
+    "Accent Color": "#FFD21E",
+    "Accent Size": 12,
+    "Drop Shadow Opacity": 45,
+    "Drop Shadow Size": 14
+  },
+  "layout": {
+    "maxWords": 4,
+    "maxChars": 14,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-Black"
+  ],
+  "suggest": {
+    "anim": "50"
+  },
+  "tip": "Nét khoanh tay tự vẽ quanh chữ",
+  "thumb": "khoanh-tay.jpg"
+}

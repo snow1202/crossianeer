@@ -1,0 +1,62 @@
+{
+  "id": "nhieu-song",
+  "name": "Glitch",
+  "category": [
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "44",
+      "file": "Glitch"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-BlackItalic",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 13,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 96,
+    "Base Stroke Width": 0,
+    "Base Stroke Color": "#000000",
+    "Base All Caps": true,
+    "Enable Gradient": false,
+    "Highlight Color": "#FFE45C",
+    "Highlight Font Size": 96,
+    "Highlight Stroke Width": 0,
+    "Highlight Stroke Color": "#000000",
+    "Highlight All Caps": true,
+    "Drop Shadow Opacity": 0,
+    "Glitch": 45,
+    "Echo Offset": 3,
+    "Echo Mirror": true,
+    "Echo Settle": true,
+    "Echo 1 Color": "#FF2D6B",
+    "Echo 2 Color": "#27E0E0"
+  },
+  "layout": {
+    "maxWords": 4,
+    "maxChars": 13,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-BlackItalic"
+  ],
+  "thumb": "nhieu-song.jpg",
+  "tip": "Chữ hiện ra kiểu glitch rồi khớp lại",
+  "suggest": {
+    "anim": "44"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "luot-nhoe",
+  "name": "Ice Slide",
+  "category": [
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "40",
+      "file": "Ice Slide"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-ExtraBoldItalic",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {
+    "Max Chars Per Line": 15,
+    "Base Color": "#BFE8FF",
+    "Base Font Size": 86,
+    "Base Stroke Width": 6,
+    "Base Stroke Color": "#0B2A4A",
+    "Base All Caps": true,
+    "Enable Gradient": true,
+    "Highlight Color": "#BFE8FF",
+    "Highlight Font Size": 86,
+    "Highlight Stroke Width": 6,
+    "Highlight Stroke Color": "#0B2A4A",
+    "Highlight All Caps": true,
+    "Highlight All": true,
+    "Gradient Start": "#FFFFFF",
+    "Gradient End": "#46B8FF",
+    "Glow Color": "#3FA9FF",
+    "Glow Intensity": 35,
+    "Glow Radius": 30
+  },
+  "layout": {
+    "maxWords": 5,
+    "maxChars": 15,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-ExtraBoldItalic"
+  ],
+  "suggest": {
+    "anim": "40"
+  },
+  "thumb": "luot-nhoe.jpg",
+  "tip": "Chữ gradient xanh băng, trượt vào kèm motion blur"
+}

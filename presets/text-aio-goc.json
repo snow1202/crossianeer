@@ -1,0 +1,61 @@
+{
+  "id": "text-aio-goc",
+  "name": "Text All-In-One",
+  "order": 0,
+  "category": [
+    "clean",
+    "talking-head"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "01",
+      "file": "Text All-In-One - Apple Style Text"
+    },
+    {
+      "id": "27",
+      "file": "Text All-In-One - Blur In"
+    },
+    {
+      "id": "38",
+      "file": "Text All-In-One - Word Pop"
+    },
+    {
+      "id": "39",
+      "file": "Text All-In-One - Flip Down"
+    },
+    {
+      "id": "40",
+      "file": "Text All-In-One - Line Zoom"
+    },
+    {
+      "id": "43",
+      "file": "Text All-In-One - Typewriter Cursor"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-Black",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "params": {},
+  "layout": {
+    "maxWords": 7,
+    "maxChars": 24,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-Black"
+  ],
+  "tip": "Kiểu gốc: chữ trắng viền đen, highlight cam viền trắng. Muốn chữ trắng trơn thì để Highlight là Không. Hợp với mọi animation",
+  "thumb": "text-aio-goc.jpg"
+}

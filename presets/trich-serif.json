@@ -1,0 +1,53 @@
+{
+  "id": "trich-serif",
+  "name": "Serif Quote",
+  "category": [
+    "talking-head",
+    "clean"
+  ],
+  "lang": [
+    "en"
+  ],
+  "anims": [
+    {
+      "id": "46",
+      "file": "Serif Quote"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "DMSerifDisplay-Regular",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 20,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 92,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 92,
+    "Base Italic": true,
+    "Highlight Italic": true,
+    "Drop Shadow Opacity": 40,
+    "Drop Shadow Size": 14
+  },
+  "layout": {
+    "maxWords": 8,
+    "maxChars": 20,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "DMSerifDisplay-Regular"
+  ],
+  "suggest": {
+    "anim": "46"
+  },
+  "tip": "Chữ serif nghiêng, hợp kể chuyện và cảm nhận khách hàng. Dùng cho tiếng Anh, font này thiếu chữ có dấu tiếng Việt",
+  "thumb": "trich-serif.jpg"
+}

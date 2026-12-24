@@ -1,0 +1,57 @@
+{
+  "id": "no-tung",
+  "name": "Burst",
+  "category": [
+    "sale",
+    "hook"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "48",
+      "file": "Burst"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-BlackItalic",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 10,
+    "Base Color": "#FFFFFF",
+    "Base Font Size": 104,
+    "Highlight Color": "#FFFFFF",
+    "Highlight Font Size": 104,
+    "Base All Caps": true,
+    "Highlight All Caps": true,
+    "Base Stroke Width": 16,
+    "Highlight Stroke Width": 16,
+    "Base Stroke Color": "#141414",
+    "Highlight Stroke Color": "#141414",
+    "Box Color": "#FFC81E"
+  },
+  "layout": {
+    "maxWords": 3,
+    "maxChars": 14,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-BlackItalic"
+  ],
+  "suggest": {
+    "anim": "48"
+  },
+  "tip": "Chữ trên hình nổ kiểu truyện tranh, dùng cho câu 1–3 từ",
+  "thumb": "no-tung.jpg"
+}

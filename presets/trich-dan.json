@@ -1,0 +1,55 @@
+{
+  "id": "trich-dan",
+  "name": "Quote Strips",
+  "category": [
+    "talking-head"
+  ],
+  "lang": [
+    "en",
+    "vi"
+  ],
+  "anims": [
+    {
+      "id": "47",
+      "file": "Quote Strips"
+    }
+  ],
+  "textField": "Base Text",
+  "font": "Montserrat-ExtraBold",
+  "highlight": {
+    "mode": "keyword",
+    "startParam": "Selection Start",
+    "rangeParam": "Selection Range"
+  },
+  "gradient": false,
+  "params": {
+    "Max Chars Per Line": 20,
+    "Base Color": "#1B2430",
+    "Base Font Size": 66,
+    "Highlight Color": "#1B2430",
+    "Highlight Font Size": 66,
+    "Box Color": "#FFFFFF",
+    "Accent Color": "#16B8A6",
+    "Box Per Line": true,
+    "Roundness": 0,
+    "X pad": 56,
+    "Y pad": 18
+  },
+  "layout": {
+    "maxWords": 8,
+    "maxChars": 20,
+    "case": "as-is",
+    "position": [
+      0.5,
+      0.7
+    ]
+  },
+  "fonts": [
+    "Montserrat-ExtraBold"
+  ],
+  "suggest": {
+    "anim": "47"
+  },
+  "tip": "Dấu ngoặc lớn và dải trắng từng dòng, hợp đánh giá của khách",
+  "thumb": "trich-dan.jpg"
+}
