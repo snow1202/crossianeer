@@ -20,6 +20,7 @@
       <div class="seg lib-seg" id="lib">
         <div role="button" tabindex="0" class="btn on" data-v="style" data-tip="Font, màu, cỡ, viền chữ và cách highlight.">Style</div>
         <div role="button" tabindex="0" class="btn" data-v="anim" data-tip="Animation của riêng Style đang chọn. Rê chuột lên một ô để xem chuyển động.">Animation</div>
+        <div role="button" tabindex="0" class="btn" data-v="mine" data-tip="Style bạn tự lưu ở tab Tạo caption. Chỉ nằm trên máy này, người khác không thấy.">Của tôi</div>
       </div>
     </div>
     <main id="pages">
@@ -102,6 +103,10 @@
               <div role="button" tabindex="0" class="btn main" id="grad-paint" data-tip="Chỉ đổi màu của các clip caption đang chọn. Font, cỡ và animation giữ nguyên.">Chỉ đổi màu</div>
               <div role="button" tabindex="0" class="btn main" id="grad-full" data-tip="Đổi các clip caption đang chọn sang kiểu chữ, animation và màu đang thấy ở mục 2 này. Giữ nguyên chữ, timing, từ highlight và vị trí.">Đổi cả kiểu + màu</div>
             </div>
+          </div>
+          <div class="row" id="row-mine">
+            <label data-tip="Giữ lại thông số và gradient bạn vừa chỉnh thành một Style riêng để dùng lại lần sau.">Style riêng</label>
+            <div role="button" tabindex="0" class="btn" id="save-mine">Lưu vào Của tôi</div>
           </div>
           <div class="row">
             <label data-tip="Không: chỉ hiện chữ. Keyword: highlight các từ bọc *dấu sao* trong script. Karaoke: highlight chạy qua từng từ trong lúc đọc câu.">Highlight</label>
@@ -229,7 +234,7 @@
         <div id="pick-now" class="pick-now" data-tip="Replace sẽ áp đúng những thứ này. Muốn màu khác thì đổi ở mục 2 của tab Tạo caption."></div>
         <div class="act">
           <div role="button" tabindex="0" class="btn" id="use-style" data-tip="Về tab Tạo caption với kiểu chữ và animation này, đổi màu và highlight ở đó. Bấm đúp vào một ô cũng được. Không đổi gì trên timeline.">Dùng kiểu này</div>
-          <div role="button" tabindex="0" class="btn" id="add-style" data-tip="Đặt một clip chữ mẫu tại playhead, trên track trống, không đè lên layer nào. Đang ở Style: chữ đứng yên. Đang ở Animation: kèm animation đang chọn. Màu gốc của kiểu.">Add to Timeline</div>
+          <div role="button" tabindex="0" class="btn" id="add-style" data-tip="Đặt một clip chữ mẫu tại playhead, trên track trống, không đè lên layer nào. Đang ở Style hoặc Của tôi: chữ đứng yên. Đang ở Animation: kèm animation đang chọn. Màu gốc của kiểu.">Add to Timeline</div>
           <div class="split">
             <div role="button" tabindex="0" class="btn primary" id="replace-sel" data-tip="Đổi các clip caption đang chọn trên timeline sang kiểu chữ và animation đang chọn, màu gốc của kiểu. Giữ nguyên chữ, timing, từ highlight và vị trí.">Replace Selection</div>
             <div role="button" tabindex="0" class="btn primary" id="replace-more" data-tip="Đổi mọi caption trên một track.">▾</div>

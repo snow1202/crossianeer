@@ -1,7 +1,7 @@
 {
   "id": "com.crossian.crossianeer",
   "name": "Crossianeer",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "manifestVersion": 5,
   "main": "index.html",
   "host": {

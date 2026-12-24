@@ -126,7 +126,7 @@
   function tintSrc(p, sprite, own) {
     if (!p || !p.tintUrl) return '';
     var c = own ? tintOf(p) : {}, two = function (x) { return x.join('-').replace(/#/g, ''); };
-    return CX.BASE + p.tintUrl + '&hl=' + two(c.hl || p.hl) + (c.box ? '&box=' + two(c.box) : '') + (sprite ? '&s=1' : '');
+    return CX.BASE + p.tintUrl + '&hl=' + two(c.hl || p.hl) + (c.box || p.box ? '&box=' + two(c.box || p.box) : '') + (sprite ? '&s=1' : '');
   }
   function swatch(p, el, own) {
     var v = (p && p.values) || {};
@@ -376,8 +376,9 @@
   ['track', 'lang', 'script', 'words'].forEach(function (id) { $(id).addEventListener('input', summary); $(id).addEventListener('change', summary); });
   $('dest').addEventListener('change', function () { if (S.tl) localStorage.setItem('cx.dest.' + S.tl.guid, $('dest').value); });
   $('refresh').addEventListener('click', loadTimeline);
-  $('goto-styles').addEventListener('click', function () { showTab('styles'); });
-  $('style-mini').addEventListener('click', function () { showTab('styles'); });
+  function gotoStyles() { if (S.lib !== 'anim') S.lib = (preset() || {}).mine ? 'mine' : 'style'; showTab('styles'); }   // mở đúng mục có Style đang dùng
+  $('goto-styles').addEventListener('click', gotoStyles);
+  $('style-mini').addEventListener('click', gotoStyles);
   $('script').value = localStorage.getItem('cx.script') || '';
   $('script').addEventListener('change', function () { localStorage.setItem('cx.script', $('script').value); });
 
@@ -604,7 +605,7 @@
   // màu người dùng đổi nằm ở mục 2 của Tạo caption, áp cho clip bằng hai nút trong bảng màu ở đó.
   function renderPick() {
     var p = preset(), a = S.animId && animOf(S.animId);
-    $('pick-now').innerHTML = p ? '<span class="pk">' + esc(p.name) + '</span><span class="pk">' + esc(a ? a.name : 'Không animation') + '</span><span class="pk">Màu gốc</span>' : '';
+    $('pick-now').innerHTML = p ? '<span class="pk">' + esc(p.name) + '</span><span class="pk">' + esc(a ? a.name : 'Không animation') + '</span><span class="pk">' + (p.mine ? 'Màu đã lưu' : 'Màu gốc') + '</span>' : '';
   }
   // Bấm một ô: chọn, chỉ đổi viền tại chỗ (không vẽ lại lưới → ảnh đang phát không bị ngắt). Bấm đúp: chọn rồi về Tạo caption.
   var lastTap = { id: '', at: 0 };
@@ -630,37 +631,71 @@
   }
   function renderGrid() {
     stopPlay();
-    var anim = S.lib === 'anim';
+    var anim = S.lib === 'anim', mine = S.lib === 'mine', all = S.presets.filter(function (p) { return !!p.mine === mine; });
     Array.prototype.forEach.call($('lib').querySelectorAll('[role="button"]'), function (x) { x.classList.toggle('on', x.getAttribute('data-v') === S.lib); });
-    $('lib-find').classList.toggle('hidden', anim); $('chips').classList.toggle('hidden', anim);
+    $('lib-find').classList.toggle('hidden', anim || (mine && !all.length)); $('chips').classList.toggle('hidden', anim || mine);
     renderPick();
     if (anim) return renderAnims();
     var cats = {};
-    S.presets.forEach(function (p) { (p.category || []).forEach(function (c) { cats[c] = 1; }); });
+    all.forEach(function (p) { (p.category || []).forEach(function (c) { cats[c] = 1; }); });
     var CAT = { hook: 'Hook', 'talking-head': 'Talking head', karaoke: 'Karaoke', clean: 'Clean', sale: 'Sale', 'real-estate': 'Real Estate', spa: 'Spa VI' };
     $('chips').innerHTML = ['all'].concat(Object.keys(cats)).map(function (c) {
       return '<div role="button" tabindex="0" class="btn chip' + (S.chip === c ? ' on' : '') + '" data-c="' + c + '" data-tip="Lọc kiểu chữ theo nhóm.">' + (c === 'all' ? 'Tất cả' : CAT[c] || c) + '</div>';
     }).join('');
     Array.prototype.forEach.call($('chips').querySelectorAll('.chip'), function (b) { b.onclick = function () { S.chip = b.getAttribute('data-c'); renderGrid(); }; });
     var q = $('search').value.trim().toLowerCase();
-    var list = S.presets.filter(function (p) {
-      return (S.chip === 'all' || (p.category || []).indexOf(S.chip) >= 0) && (!q || (p.name + ' ' + (p.category || []).join(' ')).toLowerCase().indexOf(q) >= 0);
+    var list = all.filter(function (p) {
+      return (mine || S.chip === 'all' || (p.category || []).indexOf(S.chip) >= 0) && (!q || (p.name + ' ' + (p.baseName || '') + ' ' + (p.category || []).join(' ')).toLowerCase().indexOf(q) >= 0);
     });
     $('grid').innerHTML = list.map(function (p) {
       var sg = p.suggest || {}, an = sg.anim && animOf(sg.anim, p);
       var tip = p.name + (p.tip ? ' — ' + p.tip : '') + (sg.highlight === 'karaoke' ? '. Đẹp nhất với highlight Karaoke' : p.ok && !HL.fixed(p) && !HL.modes(p.values, true).keyword ? '. Cả câu một màu, không highlight riêng keyword' : '') + (an ? '. Animation: ' + an.name : '') + (p.font ? '. Font ' + p.font : '');
-      return '<div class="card style' + (p.id === (preset() || {}).id ? ' on' : '') + (p.ok ? '' : ' bad') + '" data-id="' + esc(p.id) + '" data-tip="' + esc(p.ok ? tip : 'Chưa dùng được: ' + p.errors.join('; ')) + '"><div class="thumb sthumb"></div><div class="name">' + esc(p.name) + '</div></div>';
+      return '<div class="card style' + (p.id === (preset() || {}).id ? ' on' : '') + (p.ok ? '' : ' bad') + '" data-id="' + esc(p.id) + '" data-tip="' + esc(p.ok ? tip : 'Chưa dùng được: ' + p.errors.join('; ')) + '"><div class="thumb sthumb"></div><div class="name">' + esc(p.name) + '</div>' + (mine ? '<div class="from"><span class="ft">từ ' + esc(p.baseName) + '</span>' + (p.dots || []).map(function (h) { return '<span class="fd" style="background:' + h + '"></span>'; }).join('') + '</div>' +
+        '<div role="button" tabindex="0" class="gx ren" data-tip="Đổi tên."><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 10L0.6 7.2 7 0.8 9.2 3 2.8 9.4z" fill="#fff"/></svg></div><div role="button" tabindex="0" class="gx del" data-tip="Xoá khỏi Của tôi. Caption đã đặt trên timeline không bị ảnh hưởng.">✕</div>' : '') + '</div>';
     }).join('');
     Array.prototype.forEach.call($('grid').querySelectorAll('.card'), function (c) {
       var p = S.presets.find(function (x) { return x.id === c.getAttribute('data-id'); });
       swatch(p, c.querySelector('.thumb'));
       c.onclick = function () { tap(c, 's:' + p.id, function () { return pickStyle(p); }); };
+      if (mine) [['.ren', renameMine], ['.del', removeMine]].forEach(function (b) { c.querySelector(b[0]).addEventListener('click', function (e) { e.stopPropagation(); b[1](p); }); });
       if (p.spriteUrl || p.tintUrl) {
         c.addEventListener('mouseenter', function () { startPlay(c, p); });
         c.addEventListener('mouseleave', stopPlay);
       }
     });
+    if (mine) { $('styles-hint').textContent = !all.length ? 'Chưa có Style nào của bạn. Ở mục 2 của tab Tạo caption, chỉnh Thông số hoặc Gradient rồi bấm "Lưu vào Của tôi".' : list.length ? '' : 'Không có Style nào khớp.'; return; }
     $('styles-hint').textContent = S.presets.length ? '' : 'Chưa có kiểu chữ nào. Đóng rồi mở lại panel; vẫn trống thì chạy lại bộ cài.';
+  }
+
+  // ---------- Của tôi: Style người dùng tự lưu, chỉ trên máy này ----------
+  function askName(title, name, ok, go) {
+    dialog(title, '<label>Tên Style</label><input id="my-name" maxlength="40" style="width:100%">', function () { return go($('my-name').value); }, ok);
+    $('my-name').value = name;
+    $('my-name').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); $('dlg-ok').click(); } };
+  }
+  // Luôn thêm bản mới. Lưu xong chuyển sang bản đó, Style vừa chỉnh trở về như cũ (phần chỉnh đã nằm trong bản mới).
+  $('save-mine').addEventListener('click', function () {
+    var p = preset(), c = p && colorsOf(p.id); if (!c || isDis($('save-mine'))) return;
+    askName('Lưu vào Của tôi', p.mine ? p.name : (p.name + ' của tôi').slice(0, 40), 'Lưu', async function (name) {
+      var r = await CX.saveStyle({ presetId: p.id, animId: S.animId, colors: c, name: name });
+      await loadPresets();
+      if (S.presets.some(function (x) { return x.id === r.id; })) {
+        delete S.colors[p.id]; localStorage.setItem('cx.colors', JSON.stringify(S.colors));
+        S.presetId = r.id; localStorage.setItem('cx.preset', r.id); syncHighlight(); summary();
+      }
+      toast('Đã lưu "' + r.name + '" vào Của tôi');
+    });
+  });
+  function renameMine(p) {
+    askName('Đổi tên', p.name, 'Lưu', async function (name) { await CX.renameStyle(p.id, name); await loadPresets(); renderGrid(); });
+  }
+  function removeMine(p) {
+    dialog('Xoá Style', '<p>Xoá "' + esc(soft(p.name)) + '" khỏi Của tôi? Không lấy lại được. Caption đã đặt trên timeline không bị ảnh hưởng.</p>', async function () {
+      await CX.removeStyle(p.id);
+      delete S.colors[p.id]; localStorage.setItem('cx.colors', JSON.stringify(S.colors));
+      if (S.presetId === p.id && S.presets.some(function (x) { return x.id === p.base && x.ok; })) { S.presetId = p.base; localStorage.setItem('cx.preset', p.base); }   // đang dùng → về Style gốc của nó
+      await loadPresets(); renderGrid();
+    }, 'Xoá');
   }
 
   // ---------- hiệu ứng chữ ----------
@@ -717,8 +752,10 @@
   function renderParams() {
     var p = preset(), x = (p && S.colors[p.id]) || {}, n = Object.keys(x.over || {}).length, any = !!(p && (p.controls || []).length);
     $('row-par').classList.toggle('hidden', !any); $('par-box').classList.toggle('hidden', !any || !S.parOpen);
-    $('par-open').innerHTML = '<span class="gtx">' + (n ? 'Đã chỉnh ' + n + ' chỗ' : 'Gốc của Style') + '</span><span class="spacer"></span><span>' + (S.parOpen ? '▴' : '▾') + '</span>';
+    $('par-open').innerHTML = '<span class="gtx">' + (n ? 'Đã chỉnh ' + n + ' chỗ' : p && p.mine ? 'Như bản đã lưu' : 'Gốc của Style') + '</span><span class="spacer"></span><span>' + (S.parOpen ? '▴' : '▾') + '</span>';
     dis($('par-off'), !n);
+    var mod = !!(p && p.ok && colorsOf(p.id)); dis($('save-mine'), !mod);
+    $('save-mine').setAttribute('data-tip', mod ? 'Lưu Style kèm thông số, gradient và animation đang chọn thành một bản mới. Chỉ nằm trên máy này.' : 'Chỉnh Thông số hoặc Gradient trước rồi mới lưu được.');
     if (any && S.parOpen) params.render();
   }
   $('par-open').addEventListener('click', function () { S.parOpen = !S.parOpen; renderParams(); });
@@ -749,7 +786,7 @@
     var word = all ? 'Text' : 'Highlight';
     dis($('grad-open'), !p);
     $('grad-open').innerHTML = (x.hl ? bar(x.hl.c, 'hl') + '<span class="gtx">' + (all ? 'Text' : 'Highlight') + '</span>' : '') + (x.box ? bar(x.box.c, 'box') + '<span class="gtx">Box text</span>' : '') +
-      (x.hl || x.box ? '' : '<span class="gtx">Màu gốc của kiểu</span>') + '<span class="spacer"></span><span>' + (S.gradOpen ? '▴' : '▾') + '</span>';
+      (x.hl || x.box ? '' : '<span class="gtx">' + (p && p.mine ? 'Như bản đã lưu' : 'Màu gốc của kiểu') + '</span>') + '<span class="spacer"></span><span>' + (S.gradOpen ? '▴' : '▾') + '</span>';
     if ($('grad-box').classList.contains('hidden')) return;
     $('grad-hl').textContent = word;
     capGrad.mark();
@@ -1088,7 +1125,7 @@
     dialog('Hướng dẫn nhanh', '<p><b>1.</b> Dán script (mỗi dòng một caption, bọc *keyword* để highlight), kiểm tra track voice.</p>' +
       '<p><b>2.</b> Chọn kiểu chữ và animation. Mỗi Style có animation và thông số riêng; mở <b>Thông số</b> để đổi màu, cỡ chữ, viền, box…</p><p><b>3.</b> Bấm <b>Tạo caption</b>. Câu không nghe thấy sẽ bị gạch, lời nói thêm hiện màu vàng; bấm vào dòng để nhảy tới chỗ đó.</p>' +
       '<p>Sửa chữ sau khi tạo: tab <b>Sửa chữ</b>. Đổi kiểu cho caption đã tạo: chọn clip trên timeline → tab <b>Kiểu chữ</b>, chọn <b>Style</b> và <b>Animation</b> → <b>Replace Selection</b>; bấm ▾ để đổi cả track.</p>' +
-      '<p>Đổi màu: mục 2 của <b>Tạo caption</b>, mở <b>Thông số</b> hoặc <b>Gradient</b>. Muốn áp cho caption đã có thì chọn clip rồi bấm nút tím trong bảng đó.</p>' +
+      '<p>Đổi màu: mục 2 của <b>Tạo caption</b>, mở <b>Thông số</b> hoặc <b>Gradient</b>. Muốn áp cho caption đã có thì chọn clip rồi bấm nút tím trong bảng đó. Ưng ý thì bấm <b>Lưu vào Của tôi</b>: có thêm một Style riêng trong tab Kiểu chữ, chỉ trên máy bạn.</p>' +
       '<p>Banner sale và nút CTA: tab <b>Banner</b>. Kéo file PNG từ Project hoặc Finder vào để thêm banner của bạn.</p>');
   });
 

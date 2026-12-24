@@ -9,6 +9,7 @@ Bản dùng thử nội bộ, rất mong mọi người góp ý.</p>
 - **Transcribe:** không có script thì máy tự nghe và viết ra chữ (tiếng Anh, tiếng Việt). Xuất được file `.srt`.
 - **File SRT:** có sẵn `.srt` hoặc `.vtt` thì nạp thẳng vào.
 - **31 Style chữ:** mỗi Style có animation riêng, rê chuột lên là xem được chuyển động. Đổi được màu, cỡ, viền, box và 124 gradient.
+- **Của tôi:** chỉnh thông số, gradient ưng ý thì bấm **Lưu vào Của tôi** để thành Style riêng. Chỉ nằm trên máy bạn, cập nhật không mất.
 - **Highlight:** bọc từ trong `*dấu sao*` để nhấn (Keyword), hoặc cho highlight chạy theo từng từ (Karaoke). Dùng được với 16 Style; 15 Style còn lại có thiết kế cố định, panel tự khoá hai nút này.
 - **Replace:** đổi Style cho caption đã có mà vẫn giữ chữ, timing và vị trí.
 - **Sửa chữ:** sửa chữ của mọi caption trên sequence ngay trong panel.

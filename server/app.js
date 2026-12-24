@@ -19,6 +19,7 @@ const G = require('../engine/graphics');
 const { createAssets } = require('./assets');
 const { createLibrary, cleanDir } = require('./library');
 const { createUpdater } = require('./update');
+const { createMyStyles } = require('./mystyles');
 const GFX_CATALOG = path.join(__dirname, '..', 'presets', 'graphics', 'catalog.json');
 const ANIM_CATALOG = path.join(__dirname, '..', 'presets', 'anim', 'catalog.json');
 
@@ -33,6 +34,7 @@ function createApp({ cfg, runners, jobs, saveConfig, updater }) {
   const up = updater || createUpdater({ version: VERSION, home: cfg.home || '', script: path.join(root, 'web-install.sh'), installed: real(root) === real(path.join(cfg.home || '/', 'app')) });
   // Thư mục MOGRT: đường dẫn người dùng tự chọn trong ⚙, không có thì thư mục chung của team trên Drive.
   const mogrtDir = () => cleanDir(cfg.mogrtDir) || library.root();
+  const mine = createMyStyles(cfg.home || '');
   const wordsCache = new Map();     // wordsKey → words (để /recompute không phải nghe lại)
 
   function send(res, code, obj) {
@@ -101,7 +103,8 @@ function createApp({ cfg, runners, jobs, saveConfig, updater }) {
     }
     // "order" nhỏ đứng trước (Text All-In-One gốc luôn ở đầu), còn lại giữ thứ tự tên file.
     const ord = p => (typeof p.order === 'number' ? p.order : 100);
-    return out.sort((a, b) => ord(a) - ord(b));
+    out.sort((a, b) => ord(a) - ord(b));
+    return out.concat(mine.expand(out, (v, b) => ownColors(v, params.get(b.mogrtPath))));
   }
 
   // ---------- hiệu ứng chữ ----------
@@ -185,6 +188,12 @@ function createApp({ cfg, runners, jobs, saveConfig, updater }) {
     const g = p.grad || {}, c = { over: cleanOver(colors.over, p.controls) };
     if (g.hl) c.hl = colors.hl; if (g.box) c.box = colors.box;
     return Object.assign({}, p, { values: CL.use(p.values, c) });
+  }
+  // Lưu thứ đang chỉnh ở mục 2 thành một Style mới trong Của tôi. Đang chỉnh trên một bản của mình thì vẫn tính theo Style gốc.
+  async function saveStyle(b) {
+    const all = await loadPresets(), from = all.find(x => x.id === b.presetId), p = withColors(from, b.colors);
+    if (!p || !p.ok) { const e = new Error('Chọn một kiểu chữ trước'); e.code = 422; throw e; }
+    return mine.save(from.mine ? all.find(x => x.id === from.base) : from, p.values, (p.anims || []).some(a => a.id === b.animId) ? b.animId : '', b.name);
   }
   // Giá trị đầy đủ cho một file: mặc định của file, đè bằng giá trị của Style ở những ô file có.
   function fileValues(params, values) {
@@ -325,6 +334,9 @@ function createApp({ cfg, runners, jobs, saveConfig, updater }) {
       }
     },
 
+    'POST /styles/save': async b => saveStyle(b),
+    'POST /styles/rename': async b => mine.rename(b.id, b.name),
+    'POST /styles/remove': async b => mine.remove(b.id),
     'GET /presets': async () => ({ presets: await loadPresets() }),
     'POST /mogrt/apply': async b => {
       if (!CEP_OPS.has(b.op)) { const e = new Error('Lệnh không hỗ trợ: ' + b.op); e.code = 400; throw e; }
@@ -369,9 +381,9 @@ function createApp({ cfg, runners, jobs, saveConfig, updater }) {
     'POST /cep/result': async b => ({ ok: jobs.result(b) }),
   };
   const tints = createTints();
-  const NEED_TOKEN = new Set(['POST /mogrt/apply', 'GET /cep/poll', 'POST /cep/result', 'POST /config', 'POST /graphics/add', 'POST /graphics/remove', 'POST /graphics/put', 'POST /color/pick', 'POST /update']);
+  const NEED_TOKEN = new Set(['POST /mogrt/apply', 'GET /cep/poll', 'POST /cep/result', 'POST /config', 'POST /graphics/add', 'POST /graphics/remove', 'POST /graphics/put', 'POST /color/pick', 'POST /update', 'POST /styles/save', 'POST /styles/rename', 'POST /styles/remove']);
   // Bộ cài sẽ tắt server này ở bước cuối → đang cập nhật thì không nhận việc mới, tránh đứt giữa chừng trên timeline.
-  const HOLD = new Set(['POST /captions', 'POST /recompute', 'POST /split', 'POST /mogrt/apply', 'POST /graphics/add', 'POST /graphics/remove', 'POST /graphics/put', 'POST /color/pick']);
+  const HOLD = new Set(['POST /captions', 'POST /recompute', 'POST /split', 'POST /mogrt/apply', 'POST /graphics/add', 'POST /graphics/remove', 'POST /graphics/put', 'POST /color/pick', 'POST /styles/save', 'POST /styles/rename', 'POST /styles/remove']);
 
   return async function handler(req, res) {
     const url = new URL(req.url, 'http://127.0.0.1');

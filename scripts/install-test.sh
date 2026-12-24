@@ -29,5 +29,9 @@ curl -fs -m 2 "http://127.0.0.1:$P/health" >/dev/null && echo "✓ extension t�
 if [ -f "$ROOT/tmp/fl-vo.wav" ]; then cp "$ROOT/tmp/fl-vo.wav" "$T/giong.wav"
   curl -s -m 60 -H "X-Crossianeer-Token: $(cat "$HR/token")" -H 'Content-Type: application/json' -d "{\"clips\":[{\"path\":\"$T/giong.wav\",\"start\":0,\"end\":12,\"in\":0}],\"script\":\"\",\"lang\":\"en\",\"highlight\":\"none\",\"layout\":{\"fps\":30,\"breakAt\":\"rules\",\"maxWords\":5},\"srt\":true}" "http://127.0.0.1:$P/captions" | node -e 'const r=JSON.parse(require("fs").readFileSync(0));if(!r.srt)throw new Error(JSON.stringify(r));console.log("✓ transcribe:",r.cues.length,"dòng —",r.cues.slice(0,3).map(c=>c.text).join(" / "))'
 fi
+# Style người dùng tự lưu (Của tôi) phải còn nguyên sau khi cập nhật.
+curl -fs -m 5 -H "X-Crossianeer-Token: $(cat "$HR/token")" -H 'Content-Type: application/json' -d '{"presetId":"text-aio-goc","animId":"","colors":{"over":{"Base Color":"#ff0000"}},"name":"Thử"}' "http://127.0.0.1:$P/styles/save" >/dev/null || { echo "✗ không lưu được Style"; exit 1; }
 echo "— cài đè lần hai (cập nhật)"; may /bin/bash "${D}install.command" | grep -E "✓|✗|!"
+for i in 1 2 3 4 5 6 7 8; do curl -fs -m 2 "http://127.0.0.1:$P/health" >/dev/null && break; sleep 1; done
+curl -fs -m 20 "http://127.0.0.1:$P/presets" | node -e 'const p=JSON.parse(require("fs").readFileSync(0)).presets,m=p.filter(x=>x.mine);if(m.length!==1||m[0].name!=="Thử"||!m[0].ok)throw new Error("mất Style đã lưu");console.log("✓ Style tự lưu còn nguyên sau khi cập nhật,",p.length-m.length,"Style gốc")'
 echo "✓ Cài thử xong"
