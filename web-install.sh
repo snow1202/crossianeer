@@ -11,7 +11,7 @@ main() {   # gói trong hàm: mạng đứt giữa chừng thì bash không ch�
   [ "$(df -g "$HOME" | awk 'NR==2{print $4}')" -ge 4 ] || { echo "✗ Ổ đĩa cần trống ít nhất 4 GB."; exit 1; }
   lay() {   # $1 = tên gói → tải, giải nén, trả thư mục vào $SRC
     rm -rf "$dir"; mkdir -p "$dir"
-    curl -fL --retry 3 --progress-bar -o "$dir/goi.zip" "$url/$1" || { echo "✗ Không tải được $1. Kiểm tra mạng rồi chạy lại."; exit 1; }
+    curl -fL --retry 3 --connect-timeout 20 --speed-limit 1000 --speed-time 60 --progress-bar -o "$dir/goi.zip" "$url/$1" || { echo "✗ Không tải được $1. Kiểm tra mạng rồi chạy lại."; exit 1; }
     ditto -x -k "$dir/goi.zip" "$dir"; rm -f "$dir/goi.zip"; SRC="$(ls -d "$dir"/Crossianeer-v*/ | head -1)"
   }
   local SRC need

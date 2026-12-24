@@ -18,6 +18,7 @@ const { snapCues } = require('../engine/snap');
 const G = require('../engine/graphics');
 const { createAssets } = require('./assets');
 const { createLibrary, cleanDir } = require('./library');
+const { createUpdater } = require('./update');
 const GFX_CATALOG = path.join(__dirname, '..', 'presets', 'graphics', 'catalog.json');
 const ANIM_CATALOG = path.join(__dirname, '..', 'presets', 'anim', 'catalog.json');
 
@@ -25,9 +26,11 @@ const VERSION = require('../package.json').version;
 const ADD_SEC = 3;   // độ dài clip của nút Add to Timeline
 const CEP_OPS = new Set(['status', 'place', 'clearSpan', 'readSelected', 'applyStyle', 'update', 'seek', 'replace', 'list', 'edit', 'paint', 'add']);
 
-function createApp({ cfg, runners, jobs, saveConfig }) {
+function createApp({ cfg, runners, jobs, saveConfig, updater }) {
   const assets = createAssets(cfg.assetsDir || '');
   const library = createLibrary(cfg, runners.run);
+  const root = path.join(__dirname, '..'), real = p => { try { return fs.realpathSync(p); } catch (e) { return ''; } };
+  const up = updater || createUpdater({ version: VERSION, home: cfg.home || '', script: path.join(root, 'web-install.sh'), installed: real(root) === real(path.join(cfg.home || '/', 'app')) });
   // Thư mục MOGRT: đường dẫn người dùng tự chọn trong ⚙, không có thì thư mục chung của team trên Drive.
   const mogrtDir = () => cleanDir(cfg.mogrtDir) || library.root();
   const wordsCache = new Map();     // wordsKey → words (để /recompute không phải nghe lại)
@@ -269,7 +272,11 @@ function createApp({ cfg, runners, jobs, saveConfig }) {
     'POST /graphics/put': async b => putGraphic(b),
     'POST /color/pick': async () => ({ hex: await runners.pickColor() }),
 
-    'GET /health': async () => ({ ok: true, version: VERSION, cep: jobs.alive(), whisper: runners.whisperReady(), ai: !!(runners.claudeReady && runners.claudeReady()), busy: runners.busy(), mogrtDir: mogrtDir() || (assets.mogrt(cfg.mogrtFamily) ? assets.dir('mogrt') : null) }),
+    'GET /health': async () => ({ ok: true, version: VERSION, cep: jobs.alive(), whisper: runners.whisperReady(), ai: !!(runners.claudeReady && runners.claudeReady()), busy: runners.busy(), update: up.state(), mogrtDir: mogrtDir() || (assets.mogrt(cfg.mogrtFamily) ? assets.dir('mogrt') : null) }),
+    'POST /update': async () => {
+      if (runners.busy() || (jobs.busy && jobs.busy())) { const e = new Error('Crossianeer đang làm dở một việc, đợi xong rồi bấm lại'); e.code = 409; throw e; }
+      return up.start();
+    },
     'GET /session': async () => ({ token: cfg.token }),
     'GET /config': async () => ({ mogrtDir: mogrtDir(), teamDir: library.root(), mogrtFamily: cfg.mogrtFamily, presetDirs: cfg.presetDirs, model: cfg.model }),
     'POST /config': async b => { saveConfig(cfg, b.mogrtDir === undefined ? b : Object.assign({}, b, { mogrtDir: cleanDir(b.mogrtDir, library.root()) })); return { ok: true }; },
@@ -362,7 +369,9 @@ function createApp({ cfg, runners, jobs, saveConfig }) {
     'POST /cep/result': async b => ({ ok: jobs.result(b) }),
   };
   const tints = createTints();
-  const NEED_TOKEN = new Set(['POST /mogrt/apply', 'GET /cep/poll', 'POST /cep/result', 'POST /config', 'POST /graphics/add', 'POST /graphics/remove', 'POST /graphics/put', 'POST /color/pick']);
+  const NEED_TOKEN = new Set(['POST /mogrt/apply', 'GET /cep/poll', 'POST /cep/result', 'POST /config', 'POST /graphics/add', 'POST /graphics/remove', 'POST /graphics/put', 'POST /color/pick', 'POST /update']);
+  // Bộ cài sẽ tắt server này ở bước cuối → đang cập nhật thì không nhận việc mới, tránh đứt giữa chừng trên timeline.
+  const HOLD = new Set(['POST /captions', 'POST /recompute', 'POST /split', 'POST /mogrt/apply', 'POST /graphics/add', 'POST /graphics/remove', 'POST /graphics/put', 'POST /color/pick']);
 
   return async function handler(req, res) {
     const url = new URL(req.url, 'http://127.0.0.1');
@@ -416,6 +425,7 @@ function createApp({ cfg, runners, jobs, saveConfig }) {
     const fn = routes[key];
     if (!fn) return send(res, 404, { error: 'Không có route ' + key });
     if (NEED_TOKEN.has(key) && req.headers['x-crossianeer-token'] !== cfg.token) return send(res, 401, { error: 'Sai token' });
+    if (HOLD.has(key) && up.running()) return send(res, 409, { error: 'Đang cập nhật Crossianeer, đợi xong rồi làm tiếp' });
     try {
       const body = req.method === 'POST' ? await readBody(req) : {};
       send(res, 200, await fn(body, url));

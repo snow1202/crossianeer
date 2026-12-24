@@ -252,15 +252,46 @@
       var bits = [h.busy ? 'Đang xử lý…' : 'Sẵn sàng'];
       if (!h.whisper) bits = ['Chưa cài mlx-whisper'];
       if (!h.cep) bits.push('chưa thấy Crossianeer MOGRT');
+      if (S.upd === 'run' && h.update && h.update.running) bits = ['Đang cập nhật…'];
       $('engine').textContent = bits.join(' · ');
+      showUpdate(h);
       relink();
       return h;
     } catch (e) {
-      $('dot').className = 'dot'; $('engine').textContent = 'Chưa kết nối được Crossianeer server';
+      // Đang cập nhật thì server tắt vài giây rồi tự bật lại: chưa phải lỗi.
+      $('dot').className = S.upd === 'run' ? 'dot busy' : 'dot'; $('engine').textContent = S.upd === 'run' ? 'Đang cập nhật…' : 'Chưa kết nối được Crossianeer server';
       S.linked = false;
       return null;
     }
   }
+
+  // ---------- cập nhật ----------
+  // S.upd: '' không có gì · 'new' có bản mới · 'run' đang cài · 'done' cài xong, panel đang mở vẫn là bản cũ.
+  var MINE = ''; try { MINE = R.hasAttribute('data-lazy') ? '' : require('uxp').versions.plugin; } catch (e) { /* trình duyệt */ }
+  function showUpdate(h) {
+    var u = h.update, was = S.upd, b = $('do-upd');
+    S.updInfo = u;
+    S.upd = u && u.running ? 'run' : MINE && h.version !== MINE ? 'done' : u ? 'new' : '';
+    if (was === 'run' && u && !u.running && u.error) toast('Chưa cập nhật được: ' + u.error, true);
+    if (was === 'run' && S.upd === 'done') toast('Đã cập nhật lên ' + h.version + '. Mở lại Premiere để dùng.');
+    var t = { new: u ? 'Cập nhật ' + u.version : '', run: 'Đang cập nhật…', done: 'Mở lại Premiere' }[S.upd] || '';
+    if (b.textContent !== t) b.textContent = t;
+    b.classList.toggle('hidden', !t); dis(b, S.upd === 'run');
+    b.setAttribute('data-tip', S.upd === 'done' ? 'Đã cài bản ' + h.version + '. Lưu project, tắt hẳn Premiere rồi mở lại.' : 'Có bản mới. Bấm để xem có gì mới rồi cập nhật.');
+  }
+  $('do-upd').addEventListener('click', function () {
+    var u = S.updInfo;
+    if (S.upd === 'done') {
+      dialog('Đã cài bản mới', '<p>Lưu project, tắt hẳn Premiere rồi mở lại để dùng.</p><p>Mở lại rồi mà vẫn thấy nút này thì chạy lại lệnh cài trong Terminal.</p>');
+      return;
+    }
+    if (S.upd !== 'new' || !u) return;
+    dialog('Cập nhật ' + u.version, u.notes.map(function (x) { return '<p>• ' + esc(soft(x)) + '</p>'; }).join('') +
+      '<p>Mất khoảng một phút. Trong lúc đó chưa tạo hay sửa caption được. Xong thì mở lại Premiere để dùng bản mới.</p>', async function () {
+      if (S.running) throw new Error('Đợi việc đang chạy xong rồi bấm lại');
+      await CX.update(); await ping();
+    }, 'Cập nhật');
+  });
 
   // Panel mở trước khi server kịp chạy, hoặc server vừa khởi động lại → tự lấy lại mã phiên và danh sách kiểu chữ.
   var linking = false;
@@ -1130,7 +1161,7 @@
   fit();
 
   // Móc cho test giao diện (scripts/ui-audit.mjs): dựng trạng thái mà không cần chạy thật.
-  window.CXUI = { S: S, dis: dis, isDis: isDis, esc: esc, soft: soft, visible: visible, startPlay: startPlay, stopPlay: stopPlay, loadPresets: loadPresets, renderResult: renderResult, renderGrid: renderGrid, renderEdit: renderEdit, toast: toast, dialog: dialog, closeDialog: closeDialog, showTab: showTab, progress: progress, fit: fit, summary: summary, openGrad: openGrad, softImg: softImg, gradPicker: gradPicker, gradCss: gradCss, tintSrc: tintSrc };
+  window.CXUI = { S: S, showUpdate: showUpdate, dis: dis, isDis: isDis, esc: esc, soft: soft, visible: visible, startPlay: startPlay, stopPlay: stopPlay, loadPresets: loadPresets, renderResult: renderResult, renderGrid: renderGrid, renderEdit: renderEdit, toast: toast, dialog: dialog, closeDialog: closeDialog, showTab: showTab, progress: progress, fit: fit, summary: summary, openGrad: openGrad, softImg: softImg, gradPicker: gradPicker, gradCss: gradCss, tintSrc: tintSrc };
 
   // ---------- khởi động ----------
   // Chạy riêng: khởi động ngay. Nhúng (data-lazy): đợi tới lần đầu mở tab, không làm plugin chủ mở chậm đi.

@@ -26,6 +26,7 @@ var CX = (function () {
     session: async function () { token = (await req('GET', '/session')).token; },
     captions: function (b) { return req('POST', '/captions', b); },
     recompute: function (b) { return req('POST', '/recompute', b); },
+    update: function () { return req('POST', '/update'); },
     cancel: function () { return req('POST', '/cancel'); },
     presets: function () { return req('GET', '/presets'); },
     config: function () { return req('GET', '/config'); },

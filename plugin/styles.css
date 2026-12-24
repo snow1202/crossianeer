@@ -169,6 +169,9 @@ main.under-bar { padding-top: 0; }
 footer { flex-shrink: 0; display: flex; align-items: center; border-top: 1px solid var(--line); padding: 5px 10px; color: var(--muted); font-size: 11px; }
 #engine { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ver { margin-left: 6px; }
+footer .upd { height: 24px; padding: 0 8px; margin: 0 0 0 6px; font-size: 11px; }
+footer .upd[aria-disabled="true"] { opacity: .75; }
+footer .spacer { display: none; }   /* #engine đã giãn hết chỗ trống */
 .dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 4px; background: var(--bad); margin-right: 6px; }
 .dot.ok { background: var(--ok); } .dot.busy { background: var(--warn); }
 .spacer { flex: 1; }

@@ -11,7 +11,7 @@ python3 scripts/clean-mogrt.py --check || { echo "✗ Dọn trước: python3 sc
 OUT="$ROOT/dist/Crossianeer-v$V"; rm -rf "$OUT" "$OUT.zip" "$OUT-cap-nhat.zip"; mkdir -p "$OUT/app"
 echo "$(cat runtime/VERSION) $(cat runtime/MIN_MACOS)" > "$OUT/app/runtime.txt"
 for d in server engine presets py assets cep-helper; do rsync -a --exclude test --exclude __pycache__ --exclude .DS_Store "$d" "$OUT/app/"; done
-cp package.json "$OUT/app/"
+cp package.json web-install.sh "$OUT/app/"   # web-install.sh: nút Cập nhật trong panel chạy nó
 mkdir -p "$OUT/app/plugin/js" && cp plugin/js/colors.js "$OUT/app/plugin/js/"   # server dùng chung với panel
 (cd plugin && zip -qrX "$OUT/Crossianeer.ccx" . -x '*.DS_Store')
 cp -R licenses "$OUT/"; cp installer/install.command "$OUT/"; sed "s/@MINOS@/$(cut -d. -f1 runtime/MIN_MACOS)/" installer/HUONG-DAN.txt > "$OUT/HUONG-DAN.txt"

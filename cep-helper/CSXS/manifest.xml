@@ -4,10 +4,10 @@
   (UXP ghi chữ MOGRT báo thành công nhưng mất khi render ở Premiere 27.0 → ghi bằng ExtendScript).
   Nhận việc từ server Crossianeer (127.0.0.1:3040 /cep/poll), trả kết quả ở /cep/result.
 -->
-<ExtensionManifest Version="7.0" ExtensionBundleId="com.crossian.crossianeer-mogrt" ExtensionBundleVersion="0.6.3"
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.crossian.crossianeer-mogrt" ExtensionBundleVersion="0.6.4"
                    ExtensionBundleName="Crossianeer MOGRT" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ExtensionList>
-    <Extension Id="com.crossian.crossianeer-mogrt.panel" Version="0.6.3"/>
+    <Extension Id="com.crossian.crossianeer-mogrt.panel" Version="0.6.4"/>
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList><Host Name="PPRO" Version="[25.0,99.9]"/></HostList>

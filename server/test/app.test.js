@@ -17,7 +17,7 @@ function W(text, t0 = 0) {
 }
 
 const ASSETS = path.join(__dirname, '../../assets');
-async function start(extra) {
+async function start(extra, updater) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cx-'));
   const cfg = { token: 'tok', home: root, teamDir: '', mogrtDir: '', mogrtFamily: 'Text All-In-One', assetsDir: ASSETS, presetDirs: [path.join(__dirname, '../../presets')], model: 'm' };
   const calls = [];
@@ -30,7 +30,7 @@ async function start(extra) {
   };
   Object.assign(runners, extra || {});
   const jobs = createJobs();
-  const srv = http.createServer(createApp({ cfg, runners, jobs, saveConfig: (c, p) => Object.assign(c, p) }));
+  const srv = http.createServer(createApp({ cfg, runners, jobs, updater, saveConfig: (c, p) => Object.assign(c, p) }));
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const base = 'http://127.0.0.1:' + srv.address().port;
   const req = async (method, p, body, headers) => {
@@ -368,4 +368,18 @@ test('add: từ Style thì chữ đứng yên, từ Animation thì kèm animatio
   }
   assert.equal((await add('khong-co', '')).status, 404);
   s.srv.close();
+});
+
+test('cập nhật: cần token, không chạy khi đang bận, đang cập nhật thì không nhận việc mới', async () => {
+  const T = { 'X-Crossianeer-Token': 'tok' }, up = { on: false, state: () => ({ version: '9.9.9', notes: [], running: up.on, error: '' }), running: () => up.on, start: () => { up.on = true; return { started: true }; } };
+  const s = await start(null, up);
+  assert.equal((await s.req('GET', '/health')).json.update.version, '9.9.9');
+  assert.equal((await s.req('POST', '/update')).status, 401);
+  const w = s.jobs.push('list', {}, 5000), busy = await s.req('POST', '/update', null, T); assert.equal(busy.status, 409); assert.equal(up.on, false);
+  const j = await s.jobs.poll(10); s.jobs.result({ id: j.id, ok: true, data: 1 }); await w;
+  assert.equal((await s.req('POST', '/update', null, T)).json.started, true);
+  for (const p of ['/captions', '/mogrt/apply', '/graphics/put']) { const r = await s.req('POST', p, {}, T); assert.equal(r.status, 409, p); assert.match(r.json.error, /Đang cập nhật/); }
+  assert.equal((await s.req('GET', '/presets')).status, 200);
+  s.srv.close();
+  const b = await start({ busy: () => true }, up); up.on = false; assert.equal((await b.req('POST', '/update', null, T)).status, 409); b.srv.close();
 });

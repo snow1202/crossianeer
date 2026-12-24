@@ -29,7 +29,7 @@ Cần: Mac chip Apple (M1 trở lên), macOS 15 trở lên, Premiere Pro 2027 tr
 2. Chờ tới khi thấy chữ **Xong**. Lần đầu phải tải khoảng 550 MB.
 3. Thoát hẳn Premiere (Cmd+Q), mở lại, vào **Window → UXP Plugins → Crossianeer**.
 
-**Cập nhật:** chạy lại đúng lệnh trên. Lần sau thường chỉ tải khoảng 30 MB.
+**Cập nhật:** có bản mới thì góc dưới panel hiện nút **Cập nhật**, bấm rồi mở lại Premiere là xong. Bản 0.6.3 trở về trước chưa có nút này: chạy lại đúng lệnh trên. Lần sau thường chỉ tải khoảng 30 MB.
 
 <details><summary>Cài bằng file zip, không cần mạng</summary>
 

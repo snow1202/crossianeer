@@ -62,7 +62,7 @@ function createJobs() {
 
   function alive() { return waiters.length > 0 || Date.now() - lastPoll < 20000; }
 
-  return { push, poll, result, alive };
+  return { push, poll, result, alive, busy: () => pending.size > 0 };
 }
 
 module.exports = { createJobs };
