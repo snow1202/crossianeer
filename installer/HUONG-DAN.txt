@@ -1,6 +1,6 @@
 CÀI CROSSIANEER
 
-Cần: Mac chip Apple (M1 trở lên), macOS @MINOS@ trở lên, Premiere Pro 2026 trở lên, trống 3 GB.
+Cần: Mac chip Apple (M1 trở lên), macOS @MINOS@ trở lên, Premiere Pro 2027 trở lên, trống 3 GB.
 Không cần mạng: mọi thứ đã nằm trong file zip.
 
 1. Giải nén toàn bộ file zip.

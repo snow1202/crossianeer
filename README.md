@@ -18,7 +18,7 @@ Bản dùng thử nội bộ, rất mong mọi người góp ý.</p>
 
 ## Cài đặt
 
-Cần: Mac chip Apple (M1 trở lên), macOS 15 trở lên, Premiere Pro 2026 trở lên, ổ đĩa trống 4 GB.
+Cần: Mac chip Apple (M1 trở lên), macOS 15 trở lên, Premiere Pro 2027 trở lên, ổ đĩa trống 4 GB.
 
 1. Mở app **Terminal**, dán lệnh này rồi bấm Enter:
 
