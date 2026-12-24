@@ -228,6 +228,7 @@
     t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); });
   });
   function showTab(name, still) {   // still: chỉ hiện tab, không đọc lại timeline (ui-audit)
+    if (name !== 'update' && !still) saveAll();   // rời tab Sửa chữ khi con trỏ còn trong ô
     Array.prototype.forEach.call(R.querySelectorAll('.tab'), function (x) { x.classList.toggle('on', x.getAttribute('data-tab') === name); });
     Array.prototype.forEach.call(R.querySelectorAll('.page'), function (x) { x.classList.toggle('on', x.id === 'page-' + name); });
     $('style-bar').classList.toggle('hidden', name !== 'styles'); $('lib-bar').classList.toggle('hidden', name !== 'styles'); $('pages').classList.toggle('under-bar', name === 'styles');
@@ -922,56 +923,91 @@
   });
 
   // ---------- sửa chữ ----------
-  // S.edit = { sequence, rows, other } đọc thẳng từ timeline; S.drafts[khoá dòng] = chữ đang sửa dở.
+  // S.edit = { sequence, rows, other } đọc thẳng từ timeline; S.drafts[khoá dòng] = chữ đang sửa dở hoặc chưa lưu được.
+  // Bấm Enter hoặc rời ô là ghi đúng dòng đó lên timeline; server trả lại dòng sau khi ghi nên không phải đọc lại cả danh sách.
   function rowKey(r) { return S.edit.sequence + '|' + r.track + '|' + r.start.toFixed(3) + '|' + r.text; }
-  function edits() { return S.edit ? S.edit.rows.filter(function (r) { var d = S.drafts[rowKey(r)]; return d !== undefined && d.trim() && d !== r.show; }) : []; }
-  function editCount() { var n = edits().length; dis($('do-update'), S.running || !n); $('do-update').classList.toggle('idle', !n); $('do-update').textContent = n ? 'Lưu ' + n + ' dòng đã sửa' : 'Chưa sửa dòng nào'; }
+  function dirty(r) { var d = S.drafts[rowKey(r)]; return d !== undefined && !!d.trim() && d !== r.show; }
+  function edits() { return S.edit ? S.edit.rows.filter(dirty) : []; }
+  function editCount(msg) {
+    var n = edits().length;
+    $('edit-state').textContent = S.saving ? 'Đang lưu…' : n ? n + ' dòng chưa lưu' : msg || S.savedMsg || 'Bấm Enter hoặc bấm ra ngoài ô là tự lưu lên timeline';
+    $('do-update').classList.toggle('hidden', !n || !!S.saving);
+  }
+  function rowErr(i, msg) {
+    var x = $('edit-list').querySelector('.eerr[data-e="' + i + '"]'); if (!x) return;
+    x.textContent = msg ? soft(msg) : ''; x.classList.toggle('hidden', !msg);
+  }
   function renderEdit(msg) {
     var e = S.edit, el = $('edit-list'), track = 0;
-    if (!e) { $('edit-title').textContent = msg || 'Đang đọc caption trên timeline…'; $('edit-hint').textContent = ''; el.innerHTML = ''; editCount(); return; }
+    if (!e) { $('edit-title').textContent = msg || 'Đang đọc caption trên timeline…'; $('edit-hint').textContent = ''; el.innerHTML = ''; editCount(' '); return; }
     $('edit-title').textContent = soft(e.rows.length + ' caption trên "' + e.sequence + '"');
-    $('edit-hint').textContent = e.rows.length ? 'Sửa chữ ngay trong ô rồi bấm Lưu. Bấm vào timecode để nhảy tới caption đó. Từ nằm giữa hai *dấu sao* là từ được highlight, dấu | là chỗ xuống dòng.'
+    $('edit-hint').textContent = e.rows.length ? 'Sửa chữ ngay trong ô, bấm Enter để lưu và xuống dòng kế, Esc để bỏ. Bấm vào timecode để nhảy tới caption đó. Từ nằm giữa hai *dấu sao* là từ được highlight, dấu | là chỗ xuống dòng.'
       : 'Tab này hiện caption do Crossianeer tạo và MOGRT Text All-In-One bạn tự kéo vào.' + (e.other ? ' Sequence này có ' + e.other + ' clip chữ làm bằng mẫu khác, không sửa được ở đây.' : '');
     el.innerHTML = e.rows.map(function (r, i) {
       var head = r.track === track ? '' : '<div class="etrack">Track V' + r.track + '</div>', d = S.drafts[rowKey(r)], v = d === undefined ? r.show : d; track = r.track;
-      return head + '<div class="erow"><span class="t" data-t="' + r.start + '" data-tip="Nhảy tới caption này trên timeline.">' + fmt(r.start) + '</span><input data-i="' + i + '"' + (v !== r.show ? ' class="changed"' : '') + (r.text.trim() ? '' : ' placeholder="(caption đang trống)"') + ' value="' + esc(v) + '"></div>';
+      return head + '<div class="erow"><span class="t" data-t="' + r.start + '" data-tip="Nhảy tới caption này trên timeline.">' + fmt(r.start) + '</span><input data-i="' + i + '"' + (v !== r.show ? ' class="changed"' : '') + (r.text.trim() ? '' : ' placeholder="(caption đang trống)"') + ' value="' + esc(v) + '"></div><div class="eerr hidden" data-e="' + i + '"></div>';
     }).join('');
-    Array.prototype.forEach.call(el.querySelectorAll('input'), function (inp) {
-      var r = e.rows[Number(inp.getAttribute('data-i'))];
-      inp.addEventListener('input', function () { S.drafts[rowKey(r)] = inp.value; inp.classList.toggle('changed', inp.value !== r.show); editCount(); });
+    var ins = el.querySelectorAll('input');
+    Array.prototype.forEach.call(ins, function (inp, i) {
+      var r = e.rows[i], save = function () { saveRow(e, i, inp); };
+      inp.addEventListener('input', function () { S.drafts[rowKey(r)] = inp.value; inp.classList.toggle('changed', inp.value !== r.show); S.savedMsg = ''; editCount(); });
+      inp.addEventListener('change', save); inp.addEventListener('blur', save);
+      inp.addEventListener('keydown', function (k) {
+        if (k.isComposing) return;   // đang gõ dở dấu tiếng Việt
+        if (k.key === 'Enter') { k.preventDefault(); save(); setTimeout(function () { if (ins[i + 1]) ins[i + 1].focus(); else inp.blur(); }, 30); }
+        else if (k.key === 'Escape') { delete S.drafts[rowKey(r)]; inp.value = r.show; inp.classList.remove('changed'); rowErr(i, ''); editCount(); }
+      });
     });
     Array.prototype.forEach.call(el.querySelectorAll('.t'), function (t) {
       t.addEventListener('click', function () { CX.apply('seek', { t: Number(t.getAttribute('data-t')) }).catch(function (x) { toast(x.message, true); }); });
     });
-    editCount();
+    editCount(e.rows.length ? '' : ' ');
   }
+  // Đọc danh sách và ghi từng dòng đi chung một hàng: không bao giờ hiện lại danh sách đã đọc trước lúc ghi.
+  var editQ = Promise.resolve();
+  function inEditQ(fn) { editQ = editQ.then(fn, fn); return editQ; }
+  function saveRow(e, i, inp) {
+    var r = e.rows[i];
+    if (S.edit !== e) return editQ;
+    if (S.drafts[rowKey(r)] !== undefined && !inp.value.trim() && r.show) {   // xoá trắng ô: không ghi caption rỗng
+      delete S.drafts[rowKey(r)]; inp.value = r.show; inp.classList.remove('changed'); editCount(); toast('Ô trống nên giữ chữ cũ. Muốn bỏ caption thì xoá clip trên timeline.', true); return editQ;
+    }
+    if (!dirty(r)) return editQ;
+    return inEditQ(async function () {
+      while (S.running) await new Promise(function (ok) { setTimeout(ok, 200); });   // đang tạo caption / Replace: chờ xong
+      if (S.edit !== e || !dirty(r)) return;   // danh sách đã đọc lại (nháp vẫn giữ), hoặc lần lưu trước đã ghi rồi
+      var key = rowKey(r), text = S.drafts[key];
+      S.saving = true; editCount(); rowErr(i, '');
+      try {
+        var res = await CX.apply('edit', { sequence: e.sequence, edits: [{ row: r, text: text }] });
+        if (res.failed) throw new Error(res.errors[0]);
+        if (res.notFound || !res.rows) throw new Error('Caption này đã bị dời hoặc sửa trên timeline. Bấm ⟳ để đọc lại danh sách.');
+        var later = S.drafts[key]; delete S.drafts[key]; Object.assign(r, res.rows[0]);
+        if (later !== text) S.drafts[rowKey(r)] = later;   // vừa lưu vừa gõ tiếp: phần gõ thêm vẫn là nháp
+        else if (inp.value === text) inp.value = r.show;
+        inp.classList.toggle('changed', inp.value !== r.show); S.savedMsg = 'Đã lưu dòng ' + fmt(r.start) + ' lên timeline';
+      } catch (x) { rowErr(i, 'Chưa lưu được: ' + x.message); }
+      S.saving = false; editCount();
+    });
+  }
+  function saveAll() { var e = S.edit; if (e) Array.prototype.forEach.call($('edit-list').querySelectorAll('input'), function (inp, i) { if (dirty(e.rows[i])) saveRow(e, i, inp); }); return editQ; }
   async function loadEdit() {
     var my = loadEdit.n = (loadEdit.n || 0) + 1;
     if (!S.edit) renderEdit();
-    try {
-      var r = await CX.apply('list', {});
+    await inEditQ(async function () {
       if (my !== loadEdit.n) return;
-      S.edit = r; renderEdit();
-    } catch (x) { if (my === loadEdit.n) { S.edit = null; renderEdit(x.message); } }
+      try { var r = await CX.apply('list', {}); if (my !== loadEdit.n) return; S.edit = r; S.savedMsg = ''; renderEdit(); }
+      catch (x) { if (my === loadEdit.n) { S.edit = null; renderEdit(x.message); } }
+    });
   }
-  $('edit-refresh').addEventListener('click', loadEdit);
+  $('edit-refresh').addEventListener('click', function () { loadEdit(); });
   // Mở sequence khác khi đang ở tab này → đọc lại (chữ sửa dở của sequence cũ vẫn nằm trong S.drafts).
   setInterval(async function () {
     if (!live() || S.still || S.running || !$('page-update').classList.contains('on')) return;
     var n = await TL.active();
     if (n && !S.running && n !== S.seenSeq) { S.seenSeq = n; if (!S.edit || S.edit.sequence !== n) loadEdit(); }
   }, 1500);
-  $('do-update').addEventListener('click', async function () {
-    var list = edits(); if (!list.length || S.running) return;
-    S.running = true; dis($('do-update'), true); $('do-update').textContent = 'Đang lưu…';
-    try {
-      var r = await CX.apply('edit', { sequence: S.edit.sequence, edits: list.map(function (x) { return { row: x, text: S.drafts[rowKey(x)] }; }) });
-      var bad = (r.notFound || 0) + (r.failed || 0);
-      if (!bad) list.forEach(function (x) { delete S.drafts[rowKey(x)]; });   // còn nháp thì chữ quay về như cũ là nháp hiện lại
-      toast(bad ? bad + ' clip không lưu được' + (r.failed ? ': ' + r.errors[0] : ' vì đã bị dời hoặc sửa trên timeline') + '. Danh sách đã đọc lại.' : 'Đã lưu ' + list.length + ' dòng lên timeline', !!bad);
-    } catch (x) { toast(x.message, true); }
-    S.running = false; await loadEdit();
-  });
+  $('do-update').addEventListener('click', saveAll);
 
   // ---------- công cụ ----------
   $('copy-style').addEventListener('click', async function () {
@@ -984,7 +1020,7 @@
   // Áp cho cả sequence có thể mất vài chục giây → khoá các nút ghi timeline, đổi chữ nút để biết đang chạy.
   async function applyStyle(btn, label, job) {
     if (S.running || isDis(btn)) return;
-    var lock = ['grad-paint', 'grad-full', 'paste-style', 'sync-all', 'add-style', 'replace-sel', 'replace-all', 'run', 'do-update'], was = lock.map(function (id) { return isDis($(id)); });
+    var lock = ['grad-paint', 'grad-full', 'paste-style', 'sync-all', 'add-style', 'replace-sel', 'replace-all', 'run'], was = lock.map(function (id) { return isDis($(id)); });
     S.running = true; lock.forEach(function (id) { dis($(id), true); }); btn.textContent = 'Đang áp…';
     try {
       var r = await job();

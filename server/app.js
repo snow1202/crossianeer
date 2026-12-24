@@ -8,7 +8,7 @@ const { resolvePreset } = require('../engine/preset');
 const linebreak = require('../engine/linebreak');
 const anim = require('../engine/anim');
 const { expandAuto } = require('../engine/karaoke');
-const { groupCaptions, planEdit } = require('../engine/captions');
+const { groupCaptions, planEdit, editedRow } = require('../engine/captions');
 const CL = require('../plugin/js/colors');
 const { createTints } = require('./tints');
 const { splitKaraoke, planReplace, fullValues, changed } = require('../engine/replace');
@@ -327,9 +327,10 @@ function createApp({ cfg, runners, jobs, saveConfig }) {
       // Tab Sửa chữ: đọc caption trên timeline thành từng dòng; ghi lại những dòng đã sửa.
       if (b.op === 'list') { const r = await jobs.push('captions', { scope: 'all' }, 120000); return { sequence: r.sequence, rows: groupCaptions(r.clips), other: r.other || 0 }; }
       if (b.op === 'edit') {
-        const items = (args.edits || []).flatMap(e => planEdit(e.row, e.text));
+        const plans = (args.edits || []).map(e => ({ row: e.row, items: planEdit(e.row, e.text) })).filter(p => p.items.length), items = plans.flatMap(p => p.items);
         if (!items.length) { const e = new Error('Chưa có dòng nào để ghi'); e.code = 400; throw e; }
-        return jobs.push('update', { sequence: args.sequence, items }, b.timeoutMs || 600000);
+        const r = await jobs.push('update', { sequence: args.sequence, items }, b.timeoutMs || 600000);
+        return r.failed || r.notFound ? r : Object.assign({}, r, { rows: plans.map(p => editedRow(p.row, p.items)) });   // rows: các dòng sau khi ghi
       }
       // Chỉ tô gradient cho clip đang chọn, mọi thứ khác của clip giữ nguyên.
       if (b.op === 'paint') {

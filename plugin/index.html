@@ -181,9 +181,10 @@
         <div class="hint" id="gfx-hint"></div>
       </section>
     </main>
-    <!-- Tab Sửa chữ: nút lưu ghim ở đáy để danh sách dài vẫn luôn thấy -->
+    <!-- Tab Sửa chữ: tự lưu từng dòng; nút chỉ hiện khi còn dòng chưa lưu được -->
     <div id="edit-bar" class="style-bar hidden">
-      <div role="button" tabindex="0" class="btn primary" id="do-update" data-tip="Ghi các dòng đã sửa vào caption trên timeline. Kiểu chữ, vị trí và timing giữ nguyên.">Lưu lên timeline</div>
+      <div id="edit-state" class="hint"></div>
+      <div role="button" tabindex="0" class="btn hidden" id="do-update" data-tip="Ghi các dòng chưa lưu lên timeline.">Lưu lại</div>
     </div>
     <!-- Tab Banner: thiết lập + nút đặt ghim ở đáy, thư viện cuộn phía trên -->
     <div id="gfx-bar" class="style-bar hidden">

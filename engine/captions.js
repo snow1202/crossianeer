@@ -72,4 +72,16 @@ function planEdit(row, typed) {
   });
 }
 
-module.exports = { groupCaptions, showText, parseText, planEdit };
+// Dòng sau khi đã ghi xong các việc của planEdit: panel cập nhật đúng dòng này, khỏi đọc lại cả sequence.
+function editedRow(row, items) {
+  const clips = row.clips.map((c, i) => {
+    const x = items[i], k = Object.assign({}, c, { selStart: x.selStart, selRange: x.selRange });
+    if (x.fields && !x.fields['Auto Karaoke']) delete k.auto;
+    return k;
+  });
+  const r = Object.assign({}, row, { text: items[0].text, clips });
+  r.karaoke = clips.length > 1 || !!clips[0].auto; r.show = showText(r);
+  return r;
+}
+
+module.exports = { groupCaptions, showText, parseText, planEdit, editedRow };

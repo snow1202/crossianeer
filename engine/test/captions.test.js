@@ -50,3 +50,19 @@ test('karaoke một clip: sửa số từ thoải mái, ghi lại độ dài cli
   const [k] = planEdit(r, 'a *b* c');
   assert.deepEqual([k.selStart, k.fields['Auto Karaoke']], [2, false]);
 });
+
+test('editedRow: dòng trả về sau khi ghi giống hệt đọc lại timeline', () => {
+  const { editedRow } = require('../captions');
+  const A = (x) => Object.assign(x, { auto: true });
+  const cases = [
+    [[c(2, 0, 1, 'one two three', 2, 1)], ['one two four', 'one *two four*', '*new*', 'a | b c']],
+    [[c(2, 0, 1, 'Simple and clean', 0)], ['Simple, clean', 'so *clean*']],
+    [[A(c(3, 1, 3, 'a b c', 1))], ['x y', 'a *b* c']],
+    [[c(3, 1, 1.5, 'a b c', 1), c(3, 1.5, 2, 'a b c', 2), c(3, 2, 3, 'a b c', 3)], ['x y z', 'x y z t u']],
+  ];
+  for (const [clips, texts] of cases) for (const t of texts) {
+    const [row] = groupCaptions(clips), items = planEdit(row, t);
+    const reread = groupCaptions(clips.map((k, i) => Object.assign({}, k, { text: items[i].text, selStart: items[i].selStart, selRange: items[i].selRange }, k.auto ? { auto: items[i].fields['Auto Karaoke'] } : {})));
+    assert.equal(reread.length, 1, t); assert.deepEqual(editedRow(row, items), reread[0], t);
+  }
+});

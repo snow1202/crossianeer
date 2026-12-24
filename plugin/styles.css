@@ -148,8 +148,10 @@ main.under-bar { padding-top: 0; }
 .card .thumb .wait { color: var(--muted); font-size: 10px; font-weight: 400; padding: 0 6px; text-align: center; }
 .card .thumb .still { color: #fff; font-size: 18px; }
 
-/* Màu riêng thay cho opacity: UXP không vẽ lại opacity khi thanh nút vừa được hiện ra. */
-#do-update.idle, #do-update.idle:hover { background: #333; border-color: var(--line); color: #8a8a8a; opacity: 1; cursor: default; }
+#edit-bar { display: flex; align-items: center; min-height: 44px; }
+#edit-bar.hidden { display: none; }
+#edit-state { flex: 1; min-width: 0; margin: 0; }
+#do-update { flex-shrink: 0; margin-left: 8px; }
 .edit-head { display: flex; align-items: center; margin-bottom: 4px; }
 .edit-title { flex: 1; min-width: 0; font-weight: 600; word-wrap: break-word; }
 .edit-list .etrack { color: var(--muted); font-size: 11px; margin: 8px 0 6px; }
@@ -158,6 +160,7 @@ main.under-bar { padding-top: 0; }
 .edit-list .erow .t:hover { color: #fff; }
 .edit-list .erow input { flex: 1; min-width: 0; }
 .edit-list .erow input.changed { border-color: var(--purple); }
+.edit-list .eerr { color: #ff8a80; font-size: 11px; margin: -2px 0 6px 46px; }
 
 .tools { width: 118px; flex-shrink: 0; align-self: stretch; overflow-y: auto; border-left: 1px solid var(--line); padding: 10px 8px; display: flex; flex-direction: column; }
 .tools-title { color: var(--muted); font-size: 11px; height: 16px; line-height: 16px; margin-bottom: 6px; flex-shrink: 0; }

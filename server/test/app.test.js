@@ -242,6 +242,18 @@ test('cập nhật chữ cho caption tạo bằng kiểu đã bỏ khỏi thư v
   s.srv.close();
 });
 
+test('sửa một dòng: chỉ ghi clip đó, trả lại dòng mới; ghi lỗi thì không trả dòng nào', async () => {
+  const s = await start(), row = { track: 3, start: 1, end: 2, text: 'one two', show: 'one two', karaoke: false, clips: [{ start: 1, selStart: 0, selRange: 1 }] };
+  for (const [data, rows] of [[{ changed: 1, notFound: 0, failed: 0 }, ['one *three*']], [{ changed: 0, notFound: 1, failed: 0 }, undefined]]) {
+    const p = s.req('POST', '/mogrt/apply', { op: 'edit', args: { sequence: 'A', edits: [{ row, text: 'one *three*' }] } }, T);
+    const job = (await s.req('GET', '/cep/poll', null, T)).json.job;
+    assert.deepEqual([job.op, job.args.items.map(x => [x.track, x.start, x.old, x.text])], ['update', [[3, 1, 'one two', 'one three']]]);
+    await s.req('POST', '/cep/result', { id: job.id, ok: true, data }, T);
+    const r = (await p).json; assert.deepEqual(r.rows && r.rows.map(x => x.show), rows);
+  }
+  s.srv.close();
+});
+
 // ---------- tab Banner + file đi kèm ----------
 function png(w, h) { const b = Buffer.alloc(40); b.writeUInt32BE(0x89504e47, 0); b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20); return b; }
 async function startGfx(cep) {
