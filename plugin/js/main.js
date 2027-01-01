@@ -307,6 +307,9 @@
       S.tl = await TL.snapshot();
     } catch (e) { S.tl = null; $('track').innerHTML = '<option>' + esc(e.message) + '</option>'; fixSelects(); summary(); return; }
     var best = S.tl.audio.slice().sort(function (a, b) { return b.score - a.score; })[0];
+    // Track voice đã chọn tay thắng phần đoán: lúc chạy timeline được đọc lại, không giữ thì nghe nhầm track.
+    var mine = S.tl.audio[Number(localStorage.getItem('cx.voice.' + S.tl.guid) || -1)];
+    if (mine && mine.clips.length) best = mine;
     $('track').innerHTML = S.tl.audio.map(function (a) {
       return '<option value="' + a.index + '"' + (best && a.index === best.index ? ' selected' : '') + '>' + a.name + ' · ' + a.clips.length + ' clip' + (a.kind ? ' · ' + a.kind : '') + '</option>';
     }).join('') || '<option>Sequence không có track audio</option>';
@@ -374,6 +377,7 @@
   seg('highlight', 'highlight', function () { S.hlWant = S.highlight; S.hlFell = false; });
   seg('break', 'breakAt');
   ['track', 'lang', 'script', 'words'].forEach(function (id) { $(id).addEventListener('input', summary); $(id).addEventListener('change', summary); });
+  $('track').addEventListener('change', function () { if (S.tl) localStorage.setItem('cx.voice.' + S.tl.guid, $('track').value); });
   $('dest').addEventListener('change', function () { if (S.tl) localStorage.setItem('cx.dest.' + S.tl.guid, $('dest').value); });
   $('refresh').addEventListener('click', loadTimeline);
   function gotoStyles() { if (S.lib !== 'anim') S.lib = (preset() || {}).mine ? 'mine' : 'style'; showTab('styles'); }   // mở đúng mục có Style đang dùng
@@ -1198,7 +1202,7 @@
   fit();
 
   // Móc cho test giao diện (scripts/ui-audit.mjs): dựng trạng thái mà không cần chạy thật.
-  window.CXUI = { S: S, showUpdate: showUpdate, dis: dis, isDis: isDis, esc: esc, soft: soft, visible: visible, startPlay: startPlay, stopPlay: stopPlay, loadPresets: loadPresets, renderResult: renderResult, renderGrid: renderGrid, renderEdit: renderEdit, toast: toast, dialog: dialog, closeDialog: closeDialog, showTab: showTab, progress: progress, fit: fit, summary: summary, openGrad: openGrad, softImg: softImg, gradPicker: gradPicker, gradCss: gradCss, tintSrc: tintSrc };
+  window.CXUI = { S: S, loadTimeline: loadTimeline, showUpdate: showUpdate, dis: dis, isDis: isDis, esc: esc, soft: soft, visible: visible, startPlay: startPlay, stopPlay: stopPlay, loadPresets: loadPresets, renderResult: renderResult, renderGrid: renderGrid, renderEdit: renderEdit, toast: toast, dialog: dialog, closeDialog: closeDialog, showTab: showTab, progress: progress, fit: fit, summary: summary, openGrad: openGrad, softImg: softImg, gradPicker: gradPicker, gradCss: gradCss, tintSrc: tintSrc };
 
   // ---------- khởi động ----------
   // Chạy riêng: khởi động ngay. Nhúng (data-lazy): đợi tới lần đầu mở tab, không làm plugin chủ mở chậm đi.

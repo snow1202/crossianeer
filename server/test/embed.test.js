@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { scopeCss, retip, splitHtml } from '../../scripts/embed.mjs';
+import { scopeCss, retip, splitHtml, allowServer } from '../../scripts/embed.mjs';
 
 const P = new URL('../../plugin/', import.meta.url);
 
@@ -30,4 +30,12 @@ test('panel không chạm trang ngoài khung: chỉ picker nghe chuột ở docu
       .filter((l) => /document\.(body|querySelector|addEventListener)/.test(l) && !l.includes('CXROOT'));
     assert.deepEqual(bad, [], f);
   }
+});
+
+test('allowServer: thêm cổng 3040 vào manifest, giữ nguyên phần còn lại, chạy lại không thêm nữa', () => {
+  const src = '{\n  "requiredPermissions": {\n    "network": {\n      "domains": [\n        "http://localhost:3030"\n      ]\n    }\n  }\n}\n';
+  const out = allowServer(src);
+  assert.deepEqual(JSON.parse(out).requiredPermissions.network.domains, ['http://localhost:3040', 'http://127.0.0.1:3040', 'http://localhost:3030']);
+  assert.equal(out.replace(/ *"http:\/\/[^"]+:3040",\n/g, ''), src);
+  assert.equal(allowServer(out), out);
 });

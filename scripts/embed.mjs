@@ -39,6 +39,13 @@ const between = (s, name, inner) => {
   return s.slice(0, i + a.length) + '\n' + inner + '\n' + s.slice(j);
 };
 
+/** Thêm cổng server vào quyền mạng, giữ nguyên cách trình bày của manifest. */
+export function allowServer(json) {
+  const has = JSON.parse(json).requiredPermissions.network.domains;
+  const add = ['http://localhost:3040', 'http://127.0.0.1:3040'].filter((u) => !has.includes(u));
+  return add.length ? json.replace(/("domains":\s*\[)(\s*)/, (_, a, gap) => a + gap + add.map((u) => `"${u}",` + (gap || ' ')).join('')) : json;
+}
+
 export function embed(host) {
   const out = path.join(host, 'crossianeer');
   fs.rmSync(out, { recursive: true, force: true });
@@ -50,13 +57,13 @@ export function embed(host) {
   for (const s of scripts) fs.writeFileSync(path.join(out, s), retip(fs.readFileSync(path.join(SRC, s), 'utf8')));
   const file = path.join(host, 'index.html');
   let h = fs.readFileSync(file, 'utf8');
-  h = between(h, 'CROSSIANEER', '<div id="cx" data-lazy>\n' + retip(ui) + '\n</div>');
+  const { version } = JSON.parse(fs.readFileSync(path.join(SRC, 'manifest.json'), 'utf8'));
+  h = between(h, 'CROSSIANEER', `<div id="cx" data-lazy data-version="${version}">\n` + retip(ui) + '\n</div>');
   h = between(h, 'CROSSIANEER JS', scripts.map((s) => `<script src="crossianeer/${s}"></script>`).join('\n'));
   if (!h.includes('crossianeer/styles.css')) h = h.replace('</head>', '  <link rel="stylesheet" href="crossianeer/styles.css" />\n</head>');
   fs.writeFileSync(file, h);
-  const mf = path.join(host, 'manifest.json'), m = JSON.parse(fs.readFileSync(mf, 'utf8')), d = m.requiredPermissions.network.domains;
-  for (const u of ['http://localhost:3040', 'http://127.0.0.1:3040']) if (!d.includes(u)) d.push(u);
-  fs.writeFileSync(mf, JSON.stringify(m, null, 2) + '\n');
+  const mf = path.join(host, 'manifest.json');
+  fs.writeFileSync(mf, allowServer(fs.readFileSync(mf, 'utf8')));
   return scripts.length;
 }
 
